@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jefe Final · No construyas solo</title>
+<meta name="description" content="Jefe Final detecta cuándo estás a punto de abandonar una app hecha con IA (Claude, ChatGPT, Gemini) y te da la ayuda justa antes de que lo dejes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--w:#fff;--g:#F4F4F6;--ink:#16161D;--mut:#6B6B76;--line:#E4E4EA;--acc:#C6F432;--acc-ink:#4D7C0F;--boss:#E5383B;--dark:#14141B;--coral:var(--acc-ink);--coral-btn:var(--boss)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--w);color:var(--ink);font:300 17px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600;letter-spacing:-.015em;line-height:1.12;margin:0}
+b,strong{font-weight:600}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--w);padding:10px 20px;font-weight:500}
+.btn{background:var(--acc);border-color:var(--acc);color:var(--ink);font-weight:600}
+.btn:hover{filter:brightness(1.06)}
+:focus-visible{outline:3px solid var(--acc-ink);outline-offset:2px}
+a{color:var(--acc-ink)}
+pre{overflow-x:auto}code{overflow-wrap:anywhere}
+.eyebrow{font-size:14px;font-weight:600;color:var(--acc-ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(20,20,27,.88);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid #2A2A35}
+nav .mark{color:#fff}nav .mark small{color:#8B8B96}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.mark{display:flex;flex-direction:column;line-height:1;text-decoration:none;color:var(--ink)}
+.mark b{font:700 17px Syncopate,sans-serif;letter-spacing:.06em}
+.mark b span{font-weight:400}
+.mark small{font:500 9px Montserrat,sans-serif;letter-spacing:.42em;color:var(--mut);margin-top:5px}
+nav .btn{min-height:40px;padding:8px 18px;font-size:15px}
+</style>
+<nav><div class="wrap">
+ <a class="mark" href="#top"><b>JEFE <span>FINAL</span></b><small>— AI STUDIO —</small></a>
+ <a href="#planes"><button class="btn" type="button" tabindex="-1">Comunidad</button></a>
+</div></nav>
+
+<style>
+.hero{padding:64px 0 40px;text-align:center;background:var(--dark);color:#fff}
+.hero .eyebrow{color:var(--acc)}
+.hero h1{font-size:clamp(36px,6.4vw,58px);max-width:15ch;margin:12px auto 16px}
+.hero p{color:#A1A1AA;max-width:56ch;margin:0 auto 26px;font-size:clamp(17px,2.2vw,20px)}
+.pulse{display:block;width:100%;height:90px;margin:8px 0 0}
+.pulse path{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s ease-out .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:640px;margin:6px auto 0}
+.node{font-size:13px;font-weight:500;color:#8B8B96;text-align:center}
+.dot{width:56px;height:56px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:#24242E;color:#6B6B76;transition:.3s}
+.node.on{color:#fff}.node.on .dot{background:#fff;color:var(--ink)}
+.node:nth-child(3).on .dot{background:var(--boss);color:#fff}
+.node:last-child.on .dot{background:var(--acc);color:var(--ink)}
+.hero .lbl{font-size:13px;color:#8B8B96;margin-top:22px}
+</style>
+<header class="hero" id="top"><div class="wrap">
+ <div class="eyebrow">Para apps hechas con Claude, ChatGPT y Gemini</div>
+ <h1>Haces y haces. Pero nadie lo ve.</h1>
+ <p>Jefe Final es para quien crea apps con IA y se atasca solo. Detecta cuándo estás a punto de abandonar, te da la ayuda justa y te junta con gente que te prueba la app.</p>
+ <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a href="#mision"><button class="btn" type="button" tabindex="-1">Analizar mi proyecto</button></a><a href="#planes"><button type="button" tabindex="-1" style="background:transparent;color:#fff;border-color:#3A3A46">Unirme a la comunidad</button></a></div>
+ <svg class="pulse" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 H330 l18-26 18 52 22-70 20 82 16-38 H560 l14-18 14 30 14-12 H1000"/></svg>
+ <div class="track" id="you"></div>
+ <div class="lbl">Tu partida, ahora mismo</div>
+</div></header>
+
+<style>
+.pain{padding:64px 0}
+.pains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:6px}
+.pc{background:var(--g);border-radius:20px;padding:22px}
+.pc h3{font-size:18px;margin:0 0 6px}
+.pc p{margin:0;color:var(--mut);font-size:15px}
+.pc .x{display:block;width:28px;height:3px;border-radius:3px;background:var(--boss);margin-bottom:14px}
+.story{margin-top:22px;background:var(--dark);color:#E9E9EE;border-radius:24px;padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start}
+.story .av{width:56px;height:56px;border-radius:50%;background:var(--acc);color:var(--ink);display:grid;place-items:center;font:700 18px Syncopate,sans-serif}
+.story h3{font-size:clamp(22px,3vw,28px);color:#fff;margin:0 0 10px}
+.story p{margin:0 0 12px;font-size:17px;color:#C7C7CC}
+.story p b{color:#fff}
+.story small{color:var(--acc);font-weight:600;font-size:14px}
+@media(max-width:860px){.pains{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pains{grid-template-columns:minmax(0,1fr)}.story{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="pain"><div class="wrap">
+ <div class="eyebrow">¿Te suena?</div>
+ <h2 style="font-size:clamp(28px,4.4vw,40px);margin:8px 0 22px">No es falta de talento. Es construir solo.</h2>
+ <div class="pains">
+  <div class="pc"><span class="x"></span><h3>Construyes solo</h3><p>Noches enteras creando y no se lo enseñas a nadie.</p></div>
+  <div class="pc"><span class="x"></span><h3>Silencio</h3><p>Lo compartes y nadie te dice nada. Ni bueno ni malo.</p></div>
+  <div class="pc"><span class="x"></span><h3>Miedo a salir</h3><p>Te da vergüenza enseñarlo o cobrar por ello. «Mejor lo pulo un poco más.»</p></div>
+  <div class="pc"><span class="x"></span><h3>Cero euros</h3><p>Años creando proyectos y todavía no has ganado nada con ellos.</p></div>
+ </div>
+ <div class="story">
+  <div class="av">A</div>
+  <div>
+   <h3>Yo también.</h3>
+   <p>Me llamo Andrés. Llevo años programando y creando proyectos con IA, y <b>todavía no he ganado un euro con ellos</b>. Hacía y hacía, pero no se lo enseñaba a nadie. Y cuando lo enseñaba, nadie me decía nada. Me daba miedo salir a ofrecerlo.</p>
+   <p>Por eso he creado Jefe Final y esta comunidad: <b>para que nadie construya solo</b>. Aquí te prueban la app, te dicen la verdad y te acompañan a dar el paso que da miedo. Empezamos juntos.</p>
+   <small>Andrés · fundador de Jefe Final</small>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.how{background:var(--g);padding:64px 0}
+.how h2,.sec h2{font-size:clamp(28px,4.4vw,40px);margin:8px 0 28px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{background:var(--w);border-radius:22px;padding:24px}
+.step i{font-style:normal;font:700 13px Syncopate,sans-serif;color:var(--acc-ink)}
+.step h3{font-size:20px;margin:10px 0 6px}
+.step p{margin:0;color:var(--mut);font-size:16px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="how"><div class="wrap">
+ <div class="eyebrow">Así funciona</div>
+ <h2>Tres pasos. Dos minutos.</h2>
+ <div class="steps">
+  <div class="step"><i>01</i><h3>Cuéntale tu partida</h3><p>Qué estás construyendo, con qué IA, en qué fase te has atascado y las señales que notas.</p></div>
+  <div class="step"><i>02</i><h3>Te lee</h3><p>Compara tu situación con la de quienes abandonaron y quienes terminaron, y te dice qué «jefe» te está frenando.</p></div>
+  <div class="step"><i>03</i><h3>Te ayuda a tiempo</h3><p>Kits de skills de GitHub, un vídeo, otro camino, el jefe dividido en pasos y un prompt listo para pegar.</p></div>
+ </div>
+</div></section>
+
+<style>
+.sec{padding:64px 0}
+.card{background:var(--w);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,36px);margin:0 0 18px}
+.card h2{font-size:clamp(24px,3.4vw,32px);margin:6px 0 18px}
+label{display:block;font-weight:500;margin:18px 0 8px;font-size:15px}
+input[type=text],select,textarea{width:100%;min-height:50px;font-size:16px;background:var(--g);border:1px solid transparent;border-radius:14px;padding:12px 14px;font-weight:400}
+input[type=text]:focus,select:focus,textarea:focus{background:var(--w);border-color:var(--ink);outline:none}
+textarea{min-height:96px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+input[type=range]{width:100%;accent-color:var(--acc-ink)}
+.sig{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line);margin:0;font-weight:400;font-size:16px}
+.sig input{width:22px;height:22px;margin-top:1px;accent-color:var(--acc-ink);flex:none}
+.go{width:100%;background:var(--acc);border-color:var(--acc);color:var(--ink);font-weight:600;font-size:17px;margin-top:22px;min-height:54px}
+</style>
+<main>
+<section class="sec" style="padding-bottom:20px"><div class="wrap" style="max-width:760px">
+ <section class="card" id="mision">
+  <div class="eyebrow">Paso 1</div>
+  <h2>Tu misión</h2>
+  <label for="proj">¿Qué estás construyendo?</label>
+  <input type="text" id="proj" placeholder="Ej.: app de reservas para barberías">
+  <label>¿Con qué IA trabajas?</label>
+  <div class="chips" id="ais"></div>
+  <label for="stage">¿En qué fase estás atascado?</label>
+  <select id="stage"></select>
+  <label for="days">Días sin tocarlo: <b id="dv">7</b></label>
+  <input type="range" id="days" min="0" max="60" value="7">
+  <label>Señales que notas</label>
+  <div id="sigs"></div>
+  <button class="go" id="go">Analizar mi partida</button>
+ </section>
+
+<style>
+.big{font-size:clamp(54px,9vw,76px);font-weight:600;letter-spacing:-.03em;line-height:1}
+.meter{height:8px;border-radius:8px;background:var(--g);overflow:hidden;margin-top:14px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),#F2C14E,var(--boss));border-radius:8px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.boss{display:flex;gap:14px;align-items:center;margin-top:20px;padding:16px 18px;border-radius:18px;background:var(--g)}
+.boss .ic{width:44px;height:44px;border-radius:50%;background:var(--boss);color:#fff;display:grid;place-items:center;flex:none}
+.boss small{display:block;font-size:13px;color:var(--mut)}
+.boss b{font-weight:600}
+</style>
+ <section class="card" id="res" hidden>
+  <div class="eyebrow">Paso 2</div>
+  <h2>Cómo te lee</h2>
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap">
+   <div><div class="big" id="pct">0%</div><div style="color:var(--mut);font-size:15px" id="pctl">señales de abandono</div></div>
+   <div id="verdict" style="font-weight:600;font-size:15px"></div>
+  </div>
+  <div class="meter"><i id="bar"></i></div>
+  <div class="boss"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l3 3 5-5 5 5 3-3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg></div><div><small>El jefe que te frena</small><b id="bossn"></b></div></div>
+ </section>
+
+<style>
+.aid{border-top:1px solid var(--line);padding:22px 0}
+.aid:first-child{border-top:0;padding-top:4px}
+.aid h3{font-size:21px;margin:4px 0 8px}
+.aid .n{font-size:12px;color:var(--acc-ink);font-weight:600;letter-spacing:.02em}
+.kit{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:16px;margin:10px 0;background:var(--w);color:var(--ink);text-decoration:none;transition:border-color .2s}
+.kit:hover{border-color:var(--ink)}
+.kit b{font-weight:600}.kit span{color:var(--mut);font-size:15px;display:block}
+.ai-t{font-size:12px;font-weight:500;color:var(--mut)}
+pre{background:var(--ink);color:#F5F5F7;border-radius:14px;padding:14px;font-size:14px;white-space:pre-wrap;margin:8px 0}
+.cp{min-height:38px;font-size:14px;padding:6px 16px}
+ol{padding-left:22px;margin:8px 0}ol li{margin:6px 0}
+</style>
+ <section class="card" id="aids" hidden>
+  <div class="eyebrow">Paso 3</div>
+  <h2>Antes de que te rindas</h2>
+  <div id="aidlist"></div>
+ </section>
+
+<style>
+.resc{background:var(--dark);color:#F5F5F7;border-radius:24px;padding:clamp(22px,4vw,38px);margin:0 0 18px}
+.resc h2{font-size:clamp(26px,4vw,36px);margin:8px 0 10px;color:#fff}
+.resc .eyebrow{color:var(--acc)}
+.resc p,.resc li{color:#C7C7CC}
+.price{font-size:22px;font-weight:600;color:#fff;margin:14px 0 6px}
+.resc ul{margin:8px 0 6px;padding-left:20px}
+.resc label{color:#fff}
+.resc input[type=text],.resc textarea{background:#38383A;color:#fff}
+.resc input[type=text]:focus,.resc textarea:focus{background:#38383A;border-color:var(--acc)}
+.resc .ok{color:#7EE2A8}
+</style>
+ <section class="resc" id="rescue" hidden>
+  <div class="eyebrow">Rescate 1:1</div>
+  <h2>¿Mejor con alguien al lado?</h2>
+  <p style="margin:0" id="rlead">30 minutos en videollamada con Andrés para vencer a este jefe juntos, con tu proyecto abierto.</p>
+  <div class="price">30 min · 39 €</div>
+  <ul><li>Revisamos dónde te has atascado y lo arreglamos en directo.</li><li>Te llevas los 3 siguientes pasos claros.</li><li>Los 5 primeros, gratis a cambio de tu opinión sincera.</li></ul>
+  <button class="go" id="bres" type="button">Quiero que me rescaten</button>
+  <form id="fres" hidden>
+   <label for="rname">Tu nombre</label><input type="text" id="rname" maxlength="60" autocomplete="name" required>
+   <label for="rcont">WhatsApp o email</label><input type="text" id="rcont" maxlength="100" autocomplete="email" required>
+   <label for="rprob">¿Qué te pasa? (opcional)</label><textarea id="rprob" maxlength="600" placeholder="Ej.: mi app de reservas da error al publicar en Cloudflare"></textarea>
+   <label class="sig" style="border:0;color:#C7C7CC"><input type="checkbox" id="rok" required><span>Acepto que Andrés me contacte para este rescate. <a href="/politica-privacidad" style="color:var(--acc)">Privacidad</a></span></label>
+   <button class="go" type="submit">Enviar petición</button>
+  </form>
+  <div id="rmsg" style="margin-top:12px"></div>
+ </section>
+
+<style>
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 14px}
+.stat div{background:var(--g);border-radius:16px;padding:14px 8px;text-align:center;font-size:14px;color:var(--mut)}
+.stat b{display:block;font-size:30px;font-weight:600;color:var(--ink);line-height:1.1}
+.hb{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.hb i{display:block;height:8px;border-radius:8px;background:var(--acc-ink)}
+.tip{border-left:2px solid var(--acc-ink);padding:8px 14px;margin:10px 0;background:var(--g);border-radius:0 14px 14px 0;font-size:16px}
+.tip small{display:block;color:var(--mut);font-size:13px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.win{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.quit{font-weight:500}
+.ok{color:#1E7F4F;font-weight:600}
+</style>
+ <section class="card" id="comm" hidden>
+  <div class="eyebrow">Memoria colectiva</div>
+  <h2>Lo que hicieron los que terminaron</h2>
+  <p style="color:var(--mut);margin-top:-6px">Cada persona que vence a este jefe deja qué le funcionó. Así el patrón aprende solo.</p>
+  <div class="stat"><div><b id="cw">0</b>lo vencieron</div><div><b id="cq">0</b>lo dejaron</div><div><b id="cr">–</b>tasa de victoria</div></div>
+  <div id="caids"></div><div id="ckits"></div><div id="ctips"></div>
+ </section>
+
+ <section class="card" id="fin" hidden>
+  <div class="eyebrow">Al terminar</div>
+  <h2>¿Cómo acabó tu partida?</h2>
+  <p style="color:var(--mut);margin-top:-6px">Vuelve cuando pase algo. Tu respuesta es anónima y ayuda al siguiente que llegue a este jefe.</p>
+  <div class="duo"><button class="win" id="bwin">¡Vencí al jefe!</button><button class="quit" id="bquit">Lo dejo por ahora</button></div>
+  <form id="fwin" hidden style="margin-top:12px">
+   <label for="waid">¿Qué te ayudó más?</label>
+   <select id="waid"><option value="kit">Un kit de skills</option><option value="video">Un vídeo</option><option value="alt">Otro camino</option><option value="weak">Dividir el jefe en pasos</option><option value="prompt">El prompt</option></select>
+   <label for="wkit">¿Qué kit usaste? (opcional)</label>
+   <select id="wkit"></select>
+   <label for="wtip">Tu truco para el siguiente (opcional, 160 caracteres)</label>
+   <textarea id="wtip" maxlength="160" placeholder="Ej.: abrí un chat nuevo solo con el error y lo arregló a la primera"></textarea>
+   <button class="go" type="submit">Guardar mi victoria</button>
+  </form>
+  <div id="fmsg" style="margin-top:12px"></div>
+ </section>
+</div></section>
+
+<style>
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.lib .kit{margin:0;background:var(--w);border-color:transparent}
+</style>
+<section class="how"><div class="wrap">
+ <div class="eyebrow">Arsenal</div>
+ <h2>Los kits de skills más usados</h2>
+ <p style="color:var(--mut);margin:-14px 0 24px;max-width:62ch">El formato SKILL.md ya funciona en Claude Code, Codex (ChatGPT) y Gemini CLI. Con <code>npx skills add dueño/repo</code> lo instalas en cualquiera.</p>
+ <details><summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">Ver los 12 kits</summary><div class="lib" id="lib" style="margin-top:12px"></div></details>
+ <p style="font-size:14px;color:var(--mut);margin-top:22px">Lista revisada el 13 dic 2026. Al principio Jefe Final cuenta tus señales de abandono; a partir de 10 partidas en una fase, compara tu caso con lo que hicieron otros usuarios.</p>
+</div></section>
+</main>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.plan{background:var(--w);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column}
+.plan h3{font-size:22px;margin:4px 0}
+.plan .pr{font-size:38px;font-weight:600;letter-spacing:-.02em;margin:10px 0 2px}
+.plan .pr small{font-size:16px;font-weight:400;color:var(--mut)}
+.plan ul{padding-left:20px;margin:14px 0 20px;color:var(--mut);font-size:16px;flex:1}
+.plan li{margin:6px 0}
+.plan.pro{background:var(--dark);color:#fff;border-color:var(--dark)}
+.plan.pro ul{color:#C7C7CC}.plan.pro .pr small{color:#A1A1AA}
+.badge{display:inline-block;background:var(--acc);color:var(--ink);font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.plan button{width:100%}
+@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}}
+#fpro{margin-top:14px}
+</style>
+<section class="sec" id="planes"><div class="wrap">
+ <div class="eyebrow">Comunidad</div>
+ <h2 style="font-size:clamp(28px,4.4vw,40px);margin:8px 0 10px">Aquí ninguna app se queda sin usuarios.</h2>
+ <p style="color:var(--mut);margin:0 0 28px;max-width:60ch">La regla es simple: para pedir pruebas, primero prueba la app de 2 personas y déjales feedback.</p>
+ <div class="plans">
+  <div class="plan"><h3>Comunidad</h3><div class="pr">0 €</div><ul><li>Jefe Final: analiza tu proyecto cuando quieras</li><li>Grupo con otros creadores de apps con IA</li><li>Pruebas cruzadas: pruebas y te prueban</li></ul><button type="button" class="join" data-plan="comunidad">Unirme gratis</button></div>
+  <div class="plan pro"><span class="badge" style="align-self:flex-start">Plazas fundadoras</span><h3 style="margin-top:10px">Pro</h3><div class="pr">19 € <small>/ mes</small></div><ul><li>Prioridad en las rondas de pruebas de tu app</li><li>Directo semanal: arreglamos proyectos en vivo</li><li>Kits y prompts de Andrés para cada fase</li><li>Precio fundador para siempre</li></ul><button class="btn join" type="button" id="bpro" data-plan="pro">Apuntarme a la lista</button></div>
+  <div class="plan"><h3>Rescate 1:1</h3><div class="pr">39 € <small>/ 30 min</small></div><ul><li>Videollamada con tu proyecto abierto</li><li>Lo arreglamos en directo</li><li>Los 5 primeros, gratis a cambio de tu opinión</li></ul><a href="#mision"><button type="button" tabindex="-1">Analizar y pedir rescate</button></a></div>
+ </div>
+ <form id="fpro" hidden class="card" style="max-width:640px;margin:18px auto 0">
+  <h3 style="font-size:22px" id="ptit">Únete a la comunidad</h3>
+  <p style="color:var(--mut);margin:6px 0 0" id="psub">La abrimos en cuanto seamos los primeros 20. Te aviso por WhatsApp o email.</p>
+  <label for="pname">Tu nombre</label><input type="text" id="pname" maxlength="60" autocomplete="name" required>
+  <label for="pcont">WhatsApp o email</label><input type="text" id="pcont" maxlength="100" autocomplete="email" required>
+  <label for="papp">¿Qué app estás creando? (opcional)</label><input type="text" id="papp" maxlength="140">
+  <label class="sig" style="border:0"><input type="checkbox" id="pok" required><span>Acepto que Andrés me escriba sobre la comunidad. <a href="/politica-privacidad">Privacidad</a></span></label>
+  <button class="go" type="submit">Apuntarme</button>
+  <div id="pmsg" style="margin-top:12px"></div>
+ </form>
+</div></section>
+
+<style>
+.close{background:var(--dark);color:#fff;text-align:center;padding:70px 0}
+.close h2{font-size:clamp(28px,4.6vw,42px);margin:0 auto 12px;max-width:18ch;color:#fff}
+.close p{color:#C7C7CC;margin:0 0 24px}
+footer{padding:28px 0 40px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+</style>
+<section class="close"><div class="wrap">
+ <h2>El jefe final no es el código. Es dejarlo.</h2>
+ <p>No construyas solo. Pruebo tu app, pruebas la mía.</p>
+ <a href="#mision"><button class="btn" type="button" tabindex="-1">Analizar mi proyecto</button></a>
+</div></section>
+<footer><div class="wrap">
+ <a class="mark" href="#top"><b>JEFE <span>FINAL</span></b><small>— AI STUDIO —</small></a>
+ <span>Hecho por Andrés AI Studio · <a href="https://andresrendon.com">andresrendon.com</a></span>
+</div></footer>
+
+<script>
+{
+const KITS={
+ anthropic:{r:'anthropics/skills',d:'Oficial de Anthropic: documentos, diseño, creador de MCP.',ai:'Claude · Codex · Gemini'},
+ superpowers:{r:'obra/superpowers',d:'Metodología completa: brainstorming, planes, TDD y depuración sistemática.',ai:'Claude · Codex · Gemini'},
+ lab:{r:'obra/superpowers-lab',d:'Experimental: encuentra funciones duplicadas y más.',ai:'Claude · Codex'},
+ vskills:{r:'vercel-labs/skills',d:'La CLI «npx skills» para instalar skills en 50+ agentes.',ai:'Todos'},
+ vagent:{r:'vercel-labs/agent-skills',d:'Skills de frontend y diseño web de Vercel.',ai:'Todos'},
+ openai:{r:'openai/skills',d:'Skills oficiales para Codex.',ai:'ChatGPT / Codex'},
+ google:{r:'google/skills',d:'Skills para Gemini CLI y Google ADK.',ai:'Gemini'},
+ cloudflare:{r:'cloudflare/skills',d:'Workers, despliegue y edge en Cloudflare.',ai:'Todos'},
+ firebase:{r:'firebase/agent-skills',d:'Firebase completo: auth, base de datos, hosting.',ai:'Gemini · Todos'},
+ composio:{r:'ComposioHQ/awesome-claude-skills',d:'Lista enorme de skills de la comunidad.',ai:'Lista'},
+ travis:{r:'travisvn/awesome-claude-skills',d:'Lista curada con guía de instalación.',ai:'Lista'},
+ behi:{r:'BehiSecc/awesome-claude-skills',d:'Lista curada; incluye hivemind (crea skills de tus sesiones).',ai:'Lista'}
+};
+const AIS=[['claude','Claude'],['chatgpt','ChatGPT / Codex'],['gemini','Gemini'],['otra','Cursor u otra']];
+const STAGES=[
+ {id:'idea',n:'Idea y plan',boss:'No saber por dónde empezar: todo parece enorme',kits:['superpowers','anthropic'],alt:'Deja de pedir «la app entera». Pide solo un plan de 3 pasos y haz el primero hoy.',v:'planificar app con IA paso a paso'},
+ {id:'ui',n:'Diseño / interfaz',boss:'Queda genérica, «se nota que es IA»',kits:['vagent','anthropic','composio'],alt:'Copia el estilo de una web que te guste: pásale capturas y pide que imite colores y tipografía.',v:'diseño web bonito con Claude frontend'},
+ {id:'code',n:'Código y errores',boss:'El mismo error vuelve una y otra vez',kits:['superpowers','lab','openai'],alt:'Abre un chat nuevo solo con el error, el archivo y lo que esperabas. Los chats largos se confunden.',v:'depurar errores código con IA'},
+ {id:'deploy',n:'Publicar online',boss:'En local funciona, online no',kits:['cloudflare','firebase','vskills'],alt:'Publica una versión mínima (una sola página) primero y añade el resto después.',v:'desplegar app Cloudflare Workers tutorial'},
+ {id:'pay',n:'Login, pagos y datos',boss:'Stripe, usuarios y base de datos a la vez',kits:['firebase','anthropic','google'],alt:'Lanza sin pagos: pide el email y cobra a mano a los 10 primeros.',v:'Stripe Supabase login tutorial IA'},
+ {id:'sell',n:'Enseñarlo y venderlo',boss:'Te da miedo enseñarlo o cobrar por ello',kits:['composio','behi','travis'],alt:'Hoy enséñalo a una sola persona y pídele una opinión sincera. Solo una. Mañana, a otra.',v:'cómo vender tu primera app sin miedo'},
+ {id:'users',n:'Conseguir usuarios',boss:'La app está hecha… y nadie la usa',kits:['composio','travis','behi'],alt:'Enséñala a 5 personas reales esta semana antes de tocar más código.',v:'conseguir primeros usuarios app'}
+];
+const SIGS=[['long','El chat se hizo larguísimo o se me acaba la cuota',18],['err','Llevo 3+ intentos con el mismo error',20],['next','No sé cuál es el siguiente paso',16],['switch','Cambié de IA o de herramienta a mitad',10],['new','Empecé otro proyecto nuevo mientras tanto',22],['scope','Cada vez le añado más funciones',14],['alone','No se lo he enseñado a nadie',18],['silence','Lo compartí y nadie me dijo nada',14],['fear','Me da miedo enseñarlo o cobrar por ello',18]];
+const AIDN={kit:'Kit de skills',video:'Vídeo',alt:'Otro camino',weak:'Dividir el jefe',prompt:'El prompt'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let ai=0,cur=null;
+
+$('ais').innerHTML=AIS.map((a,i)=>`<button class="chip" type="button" aria-pressed="${i===0}" data-i="${i}">${a[1]}</button>`).join('');
+$('ais').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ai=+b.dataset.i;[...$('ais').children].forEach(c=>c.setAttribute('aria-pressed',c===b))});
+$('stage').innerHTML=STAGES.map(s=>`<option value="${s.id}">${s.n}</option>`).join('');
+$('sigs').innerHTML=SIGS.map(s=>`<label class="sig"><input type="checkbox" value="${s[0]}"><span>${s[1]}</span></label>`).join('');
+$('days').addEventListener('input',e=>$('dv').textContent=e.target.value);
+const kitCard=k=>{const x=KITS[k];return `<a class="kit" href="https://github.com/${x.r}" target="_blank" rel="noopener"><div class="ai-t">${x.ai}</div><b>${x.r}</b><span>${x.d}</span></a>`};
+$('lib').innerHTML=Object.keys(KITS).map(kitCard).join('');
+
+// recuperar la última partida
+const last=store.get('jf-last');
+if(last){$('proj').value=last.proj||'';$('stage').value=last.stage||'code';$('days').value=last.days||7;$('dv').textContent=$('days').value;ai=last.ai||0;[...$('ais').children].forEach((c,i)=>c.setAttribute('aria-pressed',i===ai));(last.sigs||[]).forEach(s=>{const i=$('sigs').querySelector(`input[value="${s}"]`);if(i)i.checked=true})}
+else $('stage').value='code';
+
+const ICO={
+ flag:'<path d="M5 21V4h10l-1 3h5v9h-8l1-3H5"/>',
+ shield:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ boss:'<path d="M4 6l3 3 5-5 5 5 3-3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/>',
+ ring:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3l3.6 3.6M14.1 14.1l3.6 3.6M17.7 6.3l-3.6 3.6M9.9 14.1l-3.6 3.6"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+function track(st){
+ const N=[['flag','Misión',1],['shield',st.kits?'Equipo':'Sin equipo',st.kits],['boss','Jefe',st.risk<60],['ring',st.done?'Te ayuda':'Pendiente',st.done]];
+ $('you').innerHTML=N.map(n=>`<div class="node${n[2]?' on':''}"><div class="dot">${svg(n[0])}</div>${n[1]}</div>`).join('');
+}
+track({kits:false,risk:100,done:false});
+
+function install(repo){
+ if(ai===0)return `/plugin marketplace add ${repo}`;
+ if(ai===2&&repo==='obra/superpowers')return `gemini extensions install https://github.com/${repo}`;
+ return `npx skills add ${repo}`;
+}
+function prompt(st,proj){
+ const who=['Claude','ChatGPT','Gemini','la IA'][ai];
+ return `Estoy construyendo: ${proj||'mi app'}.\nMe he atascado en la fase «${st.n}». El problema: ${st.boss.toLowerCase()}.\n\nNo me des la solución entera. Quiero esto:\n1. Hazme 3 preguntas cortas para entender dónde estoy.\n2. Divide lo que falta en 3 pasos de menos de 30 minutos cada uno.\n3. Empieza solo con el paso 1 y espera a que te diga «hecho».`;
+}
+
+// Riesgo: reglas iniciales, o patrón aprendido si hay 10+ partidas en la fase
+function risk(days,on,stats){
+ const base=()=>Math.max(5,Math.min(97,Math.round(Math.min(30,days*1.2)+SIGS.filter(s=>on.includes(s[0])).reduce((a,s)=>a+s[2],0))));
+ if(!stats||stats.wins+stats.quits<10||!stats.wins||!stats.quits)return{r:base(),learned:false};
+ const W=stats.wins,Q=stats.quits;let lo=Math.log((Q+1)/(W+1));
+ for(const [k] of SIGS){const s=stats.signals[k];const pq=((s.quit??0)*Q+1)/(Q+2),pw=((s.win??0)*W+1)/(W+2);lo+=on.includes(k)?Math.log(pq/pw):Math.log((1-pq)/(1-pw))}
+ if(stats.quitDays!=null&&stats.winDays!=null&&stats.quitDays>stats.winDays)lo+=Math.max(-1.5,Math.min(1.5,(days-stats.winDays)/Math.max(1,stats.quitDays-stats.winDays)-.5));
+ return{r:Math.max(3,Math.min(97,Math.round(100/(1+Math.exp(-lo))))),learned:true};
+}
+
+async function getStats(stage){try{const r=await fetch('/api/jefe-final/stats?stage='+stage);if(!r.ok)throw 0;return await r.json()}catch{return null}}
+
+function renderComm(st,s){
+ if(!s){$('comm').hidden=true;return}
+ const total=s.wins+s.quits;
+ $('comm').hidden=!(total>=10||s.tips.length||s.aids.length);
+ document.querySelector('#comm .stat').hidden=total<10;
+ $('cw').textContent=s.wins;$('cq').textContent=s.quits;
+ $('cr').textContent=s.wins+s.quits?Math.round(100*s.wins/(s.wins+s.quits))+'%':'–';
+ const tot=s.aids.reduce((a,x)=>a+x.n,0);
+ $('caids').innerHTML=tot?'<label>Lo que más ayudó en esta fase</label>'+s.aids.map(a=>`<div class="hb"><span>${esc(AIDN[a.aid]||a.aid)}</span><i style="width:${Math.round(100*a.n/tot)}%"></i><span>${Math.round(100*a.n/tot)}%</span></div>`).join(''):'';
+ $('ckits').innerHTML=s.kits.length?'<label>Kits que usaron los ganadores</label>'+s.kits.map(k=>`<a class="kit" target="_blank" rel="noopener" href="https://github.com/${encodeURI(k.kit)}"><b>${esc(k.kit)}</b><span>${k.n} ${k.n===1?'victoria':'victorias'}</span></a>`).join(''):'';
+ $('ctips').innerHTML=s.tips.length?'<label>Trucos de los que lo vencieron</label>'+s.tips.map(t=>`<div class="tip">${esc(t.tip)}<small>con ${esc(t.ai)}</small></div>`).join(''):'';
+}
+
+function aidsHTML(st,proj,order){
+ const k0=KITS[st.kits[0]].r;
+ const A={
+  kit:`<h3>Armas y objetos</h3><p style="margin:0">Los kits que más se usan para pasar esta fase:</p>${st.kits.map(kitCard).join('')}<div class="n" style="margin-top:8px">INSTALAR EN ${esc(AIS[ai][1].toUpperCase())}</div><pre id="ins">${esc(install(k0))}</pre><button class="cp" data-c="ins">Copiar</button>${ai===1||ai===3?'<p style="font-size:14px;color:var(--mut)">En ChatGPT web: abre el SKILL.md del repo y pégalo en las instrucciones de tu Proyecto.</p>':''}`,
+  video:`<h3>Un vídeo de ayuda</h3><a class="kit" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(st.v)}"><b>▶ Buscar en YouTube</b><span>${esc(st.v)}</span></a>`,
+  alt:`<h3>Otro camino</h3><p style="margin:0">${esc(st.alt)}</p>`,
+  weak:`<h3>Un jefe más débil</h3><div id="weak"><ol><li>Escribe en una frase qué tiene que funcionar hoy.</li><li>Pide a la IA solo ese trozo, en un chat nuevo.</li><li>Pruébalo, guarda (commit) y para. Mañana el siguiente.</li></ol></div><button id="ask">Que la IA me divida este jefe</button>`,
+  prompt:`<h3>Ayuda en el camino</h3><p style="margin:0">Prompt listo para pegar en ${esc(AIS[ai][1])}:</p><pre id="pr">${esc(prompt(st,proj))}</pre><button class="cp" data-c="pr">Copiar prompt</button>`
+ };
+ return order.map((k,i)=>`<div class="aid"><div class="n">AYUDA ${i+1}${i===0&&order.learned?' · LA QUE MÁS FUNCIONÓ A OTROS':''}</div>${A[k]}</div>`).join('');
+}
+
+$('go').addEventListener('click',async()=>{
+ const st=STAGES.find(s=>s.id===$('stage').value);
+ const proj=$('proj').value.trim(),days=+$('days').value;
+ const on=[...$('sigs').querySelectorAll('input:checked')].map(i=>i.value);
+ cur={st,proj,days,on};
+ store.set('jf-last',{proj,stage:st.id,days,ai,sigs:on});
+ fetch('/api/jefe-final/partida',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind:'analisis',stage:st.id,ai:AIS[ai][0],signals:on,days})}).catch(()=>{});
+ $('go').textContent='Leyendo tu partida…';
+ const s=await getStats(st.id);
+ $('go').textContent='Analizar mi partida';
+ const {r,learned}=risk(days,on,s);
+ $('res').hidden=false;$('aids').hidden=false;$('fin').hidden=false;
+ if(learned){$('pct').textContent=r+'%';$('pctl').textContent='parecido al patrón de los que abandonan'}else{$('pct').textContent=on.length+' de '+SIGS.length;$('pctl').textContent='señales de abandono'+(days>=14?' · y '+days+' días sin tocarlo':'')}
+ requestAnimationFrame(()=>$('bar').style.width=r+'%');
+ $('verdict').textContent=(r>=60?'Riesgo alto: actuamos ya':r>=35?'Zona de peligro':'Vas bien')+(learned?` · aprendido de ${s.wins+s.quits} partidas`:'');
+ $('verdict').style.color=r>=60?'var(--boss)':r>=35?'#B26A00':'var(--acc-ink)';
+ $('bossn').textContent=st.boss;
+ track({kits:true,risk:r,done:true});
+ let order=['kit','video','alt','weak','prompt'];
+ if(s&&s.aids.length){const rank=s.aids.map(a=>a.aid);order.sort((a,b)=>(rank.indexOf(a)+1||9)-(rank.indexOf(b)+1||9));order.learned=true}
+ $('aidlist').innerHTML=aidsHTML(st,proj,order);
+ renderComm(st,s);
+ $('rescue').hidden=false;$('fres').hidden=true;$('rmsg').textContent='';$('bres').hidden=false;
+ $('rlead').textContent=(r>=60?'Tu partida se parece mucho a las que acaban abandonadas. ':'')+'30 minutos en videollamada con Andrés para vencer a «'+st.boss.toLowerCase()+'» juntos, con tu proyecto abierto.';
+ cur.risk=r;
+ $('wkit').innerHTML='<option value="">— Ninguno / no sé —</option>'+Object.values(KITS).map(k=>`<option value="${k.r}">${k.r}</option>`).join('');
+ $('fwin').hidden=true;$('fmsg').textContent='';
+ $('res').scrollIntoView({behavior:'smooth'});
+});
+
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('.cp');if(b){try{await navigator.clipboard.writeText($(b.dataset.c).textContent);b.textContent='¡Copiado!'}catch{b.textContent='Mantén pulsado para copiar'}return}
+ if(e.target.id==='ask'&&cur){
+  const a=e.target;a.disabled=true;a.textContent='Pensando…';
+  try{
+   const r=await fetch('/api/jefe-final/dividir',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({project:cur.proj,stage:cur.st.n,boss:cur.st.boss,ai:AIS[ai][1]})});
+   const o=await r.json();if(!o.pasos||!o.pasos.length)throw 0;
+   $('weak').innerHTML='<ol>'+o.pasos.map(x=>`<li>${esc(x)}</li>`).join('')+'</ol>'+(o.consejo?`<p style="color:var(--coral-btn);margin:8px 0 0;font-weight:600">${esc(o.consejo)}</p>`:'');
+   a.textContent='Dividir otra vez';
+  }catch{a.textContent='Inténtalo de nuevo'}
+  a.disabled=false;
+ }
+});
+
+async function send(kind,extra){
+ const body={kind,stage:cur.st.id,ai:AIS[ai][0],signals:cur.on,days:cur.days,...extra};
+ const r=await fetch('/api/jefe-final/partida',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+ if(!r.ok)throw 0;
+}
+$('bres').addEventListener('click',()=>{$('fres').hidden=false;$('bres').hidden=true;$('rname').focus()});
+$('fres').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const body={tipo:'rescate',name:$('rname').value.trim(),contact:$('rcont').value.trim(),problem:$('rprob').value.trim(),project:cur.proj,stage:cur.st.id,ai:AIS[ai][0],risk:cur.risk,consent:$('rok').checked};
+ if(body.contact.length<6){$('rmsg').textContent='Pon un WhatsApp o email válido.';return}
+ try{const r=await fetch('/api/jefe-final/rescate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw 0;
+  $('fres').hidden=true;$('rmsg').innerHTML='<p class="ok">¡Recibido! Andrés te escribe en menos de 24 h para fijar la llamada.</p>';
+ }catch{$('rmsg').innerHTML='No se ha podido enviar. Escribe a <b>hola@andresrendon.com</b>.'}
+});
+$('bwin').addEventListener('click',()=>{$('fwin').hidden=false;$('wkit').value=KITS[cur.st.kits[0]].r;$('fwin').scrollIntoView({behavior:'smooth'})});
+$('fwin').addEventListener('submit',async e=>{
+ e.preventDefault();
+ try{await send('win',{aid:$('waid').value,kit:$('wkit').value,tip:$('wtip').value.trim()});
+  $('fwin').hidden=true;$('fmsg').innerHTML='<p class="ok">¡Victoria guardada! El siguiente que llegue a este jefe verá lo que te funcionó.</p>';
+  renderComm(cur.st,await getStats(cur.st.id));
+ }catch{$('fmsg').textContent='No se ha podido guardar. Prueba otra vez en un momento.'}
+});
+$('bquit').addEventListener('click',async()=>{
+ try{await send('quit',{});
+  const s=await getStats(cur.st.id);renderComm(cur.st,s);
+  const top=s&&s.aids[0]?AIDN[s.aids[0].aid]:'Dividir el jefe';
+  $('fmsg').innerHTML=`<p>Guardado, sin juicio. Dejarlo un tiempo también es parte del juego. Si vuelves, empieza por <b>${esc(top)}</b>: es lo que más ayudó a otros en esta fase.</p>`;
+ }catch{$('fmsg').textContent='No se ha podido guardar. Prueba otra vez en un momento.'}
+});
+const TELEGRAM='';
+let plan='comunidad';
+document.querySelectorAll('.join').forEach(b=>b.addEventListener('click',()=>{
+ plan=b.dataset.plan;
+ if(plan==='comunidad'&&TELEGRAM){location.href=TELEGRAM;return}
+ $('ptit').textContent=plan==='pro'?'Lista de plazas fundadoras del Pro':'Únete a la comunidad';
+ $('psub').textContent=plan==='pro'?'Te escribo cuando abran las plazas fundadoras. Sin compromiso.':'La abrimos en cuanto seamos los primeros 20. Te aviso por WhatsApp o email.';
+ $('fpro').hidden=false;$('fpro').scrollIntoView({behavior:'smooth'});$('pname').focus()}));
+$('fpro').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const body={tipo:plan,name:$('pname').value.trim(),contact:$('pcont').value.trim(),project:$('papp').value.trim(),consent:$('pok').checked};
+ if(body.contact.length<6){$('pmsg').textContent='Pon un WhatsApp o email válido.';return}
+ try{const r=await fetch('/api/jefe-final/rescate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw 0;
+  $('fpro').querySelectorAll('input,button').forEach(x=>x.disabled=true);$('pmsg').innerHTML='<p class="ok">¡Apuntado! Te escribo muy pronto.</p>';
+ }catch{$('pmsg').textContent='No se ha podido enviar. Escribe a hola@andresrendon.com.'}
+});
+fetch('/api/jefe-final/partida',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind:'visita'})}).catch(()=>{});
+}
+</script>
+</body>
+</html>

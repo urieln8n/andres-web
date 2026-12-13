@@ -1,6 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   experimental: {},
+  // Jefe Final: página estática en public/jefefinal
+  async rewrites() {
+    return [
+      { source: "/jefefinal", destination: "/jefefinal/index.html" },
+      { source: "/jefe-final", destination: "/jefefinal/index.html" },
+    ];
+  },
   async headers() {
     return [
       {
