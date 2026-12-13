@@ -3,7 +3,7 @@
 create table if not exists public.jefe_final_partidas (
   id bigint generated always as identity primary key,
   creado timestamptz not null default now(),
-  tipo text not null check (tipo in ('visita','analisis','win','quit')),
+  tipo text not null check (tipo in ('visita','analisis','auditoria','win','quit')),
   fase text,
   ia text,
   senales text not null default '',

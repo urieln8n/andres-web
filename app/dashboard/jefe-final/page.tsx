@@ -29,6 +29,7 @@ export default async function JefeFinalStats() {
   const pasos = [
     { nombre: "Visitas", v: n("visita") },
     { nombre: "Análisis", v: n("analisis") },
+    { nombre: "Auditorías", v: n("auditoria") },
     { nombre: "Contactos", v: leads.filter((x) => Date.now() - new Date(x.created_at).getTime() < 30 * 86_400_000).length },
   ];
   const fases = new Map<string, { a: number; w: number; q: number }>();
@@ -53,7 +54,7 @@ export default async function JefeFinalStats() {
 
       {error && <div className="rounded-2xl border border-amber-400/30 bg-amber-400/10 p-4 text-sm text-amber-200">{error}</div>}
 
-      <section className="grid gap-3 sm:grid-cols-3">
+      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {pasos.map((p) => (
           <div key={p.nombre} className="rounded-2xl border border-white/8 bg-white/[.03] p-4">
             <p className="text-sm text-slate-400">{p.nombre}</p>

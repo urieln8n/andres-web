@@ -4,7 +4,7 @@ import { AYUDAS, esFase, esIa, ipDe, limpio, permitido, senalesValidas } from "@
 
 export const runtime = "nodejs";
 
-const TIPOS = new Set(["visita", "analisis", "win", "quit"]);
+const TIPOS = new Set(["visita", "analisis", "auditoria", "win", "quit"]);
 
 // Visitas, análisis y final de cada partida (ganó o lo dejó). Sin datos personales.
 export async function POST(request: Request) {
@@ -26,7 +26,8 @@ export async function POST(request: Request) {
     dias: Math.max(0, Math.min(365, parseInt(b.days) || 0)),
     ayuda: gana && AYUDAS.includes(b.aid) ? b.aid : null,
     kit: gana ? limpio(b.kit, 80).replace(/[^\w./-]/g, "") || null : null,
-    truco: gana ? limpio(b.tip, 160) || null : null,
+    // En una auditoría, «truco» guarda la pieza más débil y «dias» la nota (0–14).
+    truco: gana ? limpio(b.tip, 160) || null : tipo === "auditoria" ? limpio(b.tip, 20) || null : null,
   });
   if (error) {
     console.error("[jefe-final] insert partida", error.message);
