@@ -12,7 +12,7 @@ import {
   Zap,
   X,
   Menu,
- BarChart3, QrCode, Swords } from "lucide-react";
+ BarChart3, QrCode, Swords, Bot } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { logoutAction } from "@/app/dashboard/actions";
@@ -23,6 +23,7 @@ const NAV = [
   { href: "/dashboard/auditorias", label: "Auditorías", icon: FileSearch },
   { href: "/dashboard/nota-ia", label: "Nota IA", icon: BarChart3 },
   { href: "/dashboard/jefe-final", label: "Jefe Final", icon: Swords },
+  { href: "/dashboard/equipo-ia", label: "Equipo IA", icon: Bot },
   { href: "/dashboard/clientes", label: "Clientes y QR", icon: QrCode },
   { href: "/dashboard/propuestas", label: "Propuestas", icon: FileText },
   { href: "/dashboard/seguimientos", label: "Seguimientos", icon: CalendarClock },
