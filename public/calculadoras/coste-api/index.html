@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://andresrendon.com/calculadoras/coste-api">
+<title>Calculadora de coste de la API de Claude, GPT y Gemini (2026) · Andrés AI Studio</title>
+<meta name="description" content="Calcula gratis cuánto cuesta al mes usar la API de Claude, GPT, Gemini, DeepSeek, Grok o Mistral para tu chatbot o agente de IA. Precios por millón de tokens actualizados.">
+<meta name="claude:search" content="Calculadora en español del coste mensual de usar las API de inteligencia artificial: Claude, GPT, Gemini, DeepSeek, Grok y Mistral. Eliges un caso de uso o metes tus mensajes y tokens, y ves cuánto costaría cada modelo al mes, ordenados del más barato al más caro. Incluye tabla de precios por millón de tokens, explicación del cálculo y preguntas frecuentes. Comparador de precios de LLM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eef6f1);--mute:light-dark(#555a63,#9db3a7);--g:#00a862;--g2:light-dark(#008a50,#2fd58b);--mist:light-dark(#eafaf2,#0d2117);--line:light-dark(#dfe6e2,#1d3a2b);--card:light-dark(#fff,#0b1c13)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.08;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.topnav{background:#0b0b10;color:#fff}
+.topnav .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:wrap}
+.topnav a{color:#fff;text-decoration:none;font-size:14px}
+.topnav .brand{font:700 16px "Space Grotesk",sans-serif}
+.topnav nav{display:flex;gap:16px;flex-wrap:wrap}
+.topnav nav a{opacity:.8;padding:8px 0}.topnav nav a[aria-current]{opacity:1;border-bottom:2px solid #00a862}
+</style>
+<div class="topnav"><div class="w"><a class="brand" href="/">Andrés AI Studio</a><nav><a href="/calculadoras">Calculadoras</a><a href="/calculadoras/coste-api" aria-current="page">Coste de API</a><a href="/calculadoras/cuanto-cobrar">Cuánto cobrar</a><a href="/jefefinal">Jefe Final</a></nav></div></div>
+
+<style>
+.hero{background:var(--g);color:#04140b;padding:34px 0 30px}
+.hero h1{font-size:clamp(30px,6vw,50px);max-width:20ch}
+.hero p{max-width:62ch;margin:12px 0 0;font-size:17px}
+.hero small{display:block;margin-top:10px;font-size:13px;opacity:.85}
+</style>
+<header class="hero"><div class="w">
+<h1>¿Cuánto cuesta la API de Claude, GPT o Gemini al mes?</h1>
+<p>Elige qué vas a montar o mete tus propios números, y compara al momento lo que te costaría cada modelo de inteligencia artificial.</p>
+<small>Precios oficiales en dólares por millón de tokens · revisados el 15 de diciembre de 2026</small>
+</div></header>
+
+<style>
+.tool{display:grid;gap:22px;padding:26px 0 10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,380px) minmax(0,1fr)}}
+.ctrl{background:var(--mist);border-radius:14px;padding:18px}
+.ctrl h2,.res h2{font-size:20px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chips button{font:500 14px Inter,sans-serif;min-height:40px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label{display:block;font-size:14px;font-weight:500;margin:12px 0 5px}
+label span{font-weight:400;color:var(--mute)}
+input,select{width:100%;font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--g)}
+input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--g)}
+:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14px}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+</style>
+<main class="w">
+<section class="tool" aria-label="Calculadora">
+<form class="ctrl" id="f" autocomplete="off">
+<h2>Tu uso</h2>
+<div class="chips" id="presets" role="group" aria-label="Casos de uso"></div>
+<label for="n">Mensajes o peticiones al mes</label>
+<input id="n" type="number" min="0" step="100" inputmode="numeric">
+<div class="row2">
+<div><label for="tin">Tokens de entrada <span>por petición</span></label><input id="tin" type="number" min="0" step="100" inputmode="numeric"></div>
+<div><label for="tout">Tokens de salida <span>por petición</span></label><input id="tout" type="number" min="0" step="50" inputmode="numeric"></div>
+</div>
+<label for="cache">Entrada reutilizada de caché: <b id="cacheV"></b></label>
+<input id="cache" type="range" min="0" max="90" step="5">
+<p class="hint">Las instrucciones fijas de tu bot se repiten en cada mensaje; con caché se cobran mucho más baratas.</p>
+<label class="chk"><input id="batch" type="checkbox"> Procesar en lote (−50 % donde se ofrece, respuesta en horas)</label>
+<div class="row2">
+<div><label for="cur">Moneda</label><select id="cur"><option value="USD">Dólar (USD)</option><option value="EUR">Euro (EUR)</option><option value="MXN">Peso mexicano (MXN)</option><option value="COP">Peso colombiano (COP)</option><option value="ARS">Peso argentino (ARS)</option><option value="CLP">Peso chileno (CLP)</option><option value="PEN">Sol peruano (PEN)</option></select></div>
+<div><label for="fx">1 dólar = <span id="fxCur"></span></label><input id="fx" type="number" min="0" step="0.01" inputmode="decimal"></div>
+</div>
+<p class="hint" id="fxHint"></p>
+<label>Proveedores</label>
+<div class="chips" id="provs" role="group" aria-label="Proveedores" style="margin:0"></div>
+</form>
+
+<style>
+.res{min-width:0}
+.best{background:var(--ink);color:var(--bg);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.best p{margin:0;font-size:14px;opacity:.8}
+.best b{display:block;font:700 clamp(34px,7vw,52px)/1.05 "Space Grotesk",sans-serif;margin:4px 0}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:10px 0;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.top strong{font-weight:600}
+.top em{font-style:normal;color:var(--mute);font-size:13px;margin-left:6px}
+.top .c{font:700 18px "Space Grotesk",sans-serif;white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:var(--mist);margin-top:6px}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--g)}
+.sub{font-size:13px;color:var(--mute);margin-top:4px}
+.warn{color:light-dark(#9a5b00,#f0b45a)}
+</style>
+<div class="res" aria-live="polite">
+<div class="best" id="best"></div>
+<h2>Todos los modelos, del más barato al más caro</h2>
+<ul class="list" id="list"></ul>
+<!-- AdSense: bloque manual aquí (bajo el resultado). Sin anuncios automáticos. -->
+<p class="hint">Los casos de uso son ejemplos orientativos: ajusta los números a tu proyecto. El cambio de moneda es aproximado; las API cobran en dólares.</p>
+</div>
+</section>
+
+<style>
+.prose{max-width:760px;padding:30px 0 6px}
+.prose h2{font-size:clamp(24px,4vw,32px);margin:28px 0 10px}
+.prose p,.prose li{max-width:68ch}
+.formula{background:var(--mist);border-radius:12px;padding:14px 16px;font-size:15px}
+</style>
+<section class="prose">
+<h2>Cómo se calcula el coste de una API de IA</h2>
+<p>Las API de inteligencia artificial cobran por <b>tokens</b>, trozos de texto de unas tres cuartas partes de una palabra. Cada petición tiene tokens de <b>entrada</b> (lo que envías: instrucciones, historial, documentos) y de <b>salida</b> (lo que responde el modelo). La salida suele costar entre 3 y 5 veces más.</p>
+<p class="formula">Coste al mes = peticiones × (tokens de entrada × precio de entrada + tokens de salida × precio de salida) ÷ 1.000.000</p>
+<p>La parte de la entrada que sale de la caché se cobra al precio de caché, y el procesamiento en lote resta un 50 % en Anthropic, OpenAI y Google.</p>
+<h2>Ejemplo resuelto</h2>
+<p id="ej"></p>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:13px;color:var(--mute)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){td.n{text-align:start}}
+</style>
+<section style="padding:20px 0">
+<h2 style="font-size:clamp(24px,4vw,32px);margin-bottom:12px">Precios de las API por millón de tokens</h2>
+<table class="stack"><thead><tr><th>Modelo</th><th>Proveedor</th><th class="n">Entrada</th><th class="n">Caché</th><th class="n">Salida</th></tr></thead><tbody id="tbl"></tbody></table>
+<p class="hint">Dólares por millón de tokens, tarifa estándar para prompts cortos. Los precios cambian a menudo: comprueba la página oficial de cada proveedor antes de presupuestar.</p>
+</section>
+
+<style>
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer;min-height:32px}
+details p{margin:8px 0 0;max-width:68ch}
+</style>
+<section class="prose" style="padding-top:0">
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cuántos tokens tiene un mensaje normal?</summary><p>En español, una frase corta ronda los 20–30 tokens y una página de texto unos 600–800. Lo que más pesa en un chatbot no es el mensaje del cliente, sino las instrucciones del bot y el historial que se reenvían en cada mensaje.</p></details>
+<details><summary>¿Es lo mismo la API que la suscripción de Claude o ChatGPT?</summary><p>No. Las suscripciones (Claude Pro o Max, ChatGPT Plus o Pro) son para usar el chat tú mismo, con precio fijo al mes. La API es para meter la IA dentro de tu web, app o agente, y se paga por uso.</p></details>
+<details><summary>¿Qué es la caché de prompts?</summary><p>Cuando una parte de la entrada se repite igual en cada petición (por ejemplo, las instrucciones del bot), el proveedor la guarda y la cobra mucho más barata. En un agente de WhatsApp puede bajar la factura a menos de la mitad. Algunos proveedores cobran algo más la primera vez que se guarda; esta calculadora no lo incluye.</p></details>
+<details><summary>¿Qué modelo elijo para un chatbot de un negocio?</summary><p>Para responder preguntas de clientes suele bastar un modelo económico o de gama media. Los modelos tope de gama solo compensan en tareas difíciles: razonamiento largo, código complejo o análisis de documentos delicados.</p></details>
+<details><summary>¿Cuánto debería cobrar a un cliente por un agente de IA?</summary><p>El coste de la API suele ser una parte pequeña del precio. Súmale tus horas de montaje, el mantenimiento y tu margen. Para eso tienes la <a href="/calculadoras/cuanto-cobrar">calculadora de cuánto cobrar por un agente de IA</a>.</p></details>
+</section>
+</main>
+<style>
+.jf{background:#14141B;color:#fff;padding:34px 0;margin-top:30px}
+.jf h2{font:700 clamp(24px,4vw,34px)/1.1 "Space Grotesk",sans-serif;max-width:24ch}
+.jf p{color:#C7C7CC;max-width:60ch}
+.jf a.b{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;background:#C6F432;color:#16161D;font-weight:600;text-decoration:none;margin:6px 10px 0 0}
+.jf a.l{color:#C6F432}
+</style>
+<section class="jf"><div class="w">
+<h2>¿Montando tu app o tu agencia de IA y se te atasca?</h2>
+<p>Jefe Final detecta cuándo estás a punto de abandonar un proyecto hecho con Claude, ChatGPT o Gemini y te da la ayuda justa para terminarlo.</p>
+<a class="b" href="/jefefinal">Analizar mi proyecto en Jefe Final</a> <a class="l" href="/calculadoras/cuanto-cobrar">O calcula cuánto cobrar a tu cliente →</a>
+</div></section>
+
+
+<style>
+footer a{color:var(--g2)}footer{background:var(--mist);margin-top:30px;padding:24px 0;font-size:14px;color:var(--mute)}
+footer a{color:var(--g2)}
+</style>
+<footer><div class="w"><p><a href="/aviso-legal">Aviso legal</a> · <a href="/politica-privacidad">Privacidad</a> · <a href="/politica-cookies">Cookies</a> · Hecho por <a href="/">Andrés AI Studio</a></p>
+<p>Fuentes: páginas de precios de cada proveedor y recopilaciones que las citan, consultadas entre el 4 y el 15 de diciembre de 2026. Información orientativa: comprueba siempre el precio oficial antes de contratar.</p>
+<p id="src"></p>
+</div></footer>
+
+<script>
+{
+const M=[
+["Claude Fable 5.2","Anthropic",8,40,.2,1],
+["Claude Opus 5.5","Anthropic",4,20,.2,1],
+["Claude Sonnet 5.5","Anthropic",2,10,.1,1],
+["Claude Haiku 5.5","Anthropic",.1,.5,.01,1,{u:1e5,e:.5,s:2.5,c:.05}],
+["GPT-6.3 Astra","OpenAI",8,40,.4,1],
+["GPT-6.2 Sol","OpenAI",2,10,.1,1],
+["GPT-6.1 Terra","OpenAI",1,5,.05,1],
+["GPT-6 Luna","OpenAI",.1,.5,.01,1],
+["Gemini 4 Carbon","Google",4,20,.2,1],
+["Gemini 4 Neon","Google",3,15,.15,1],
+["Gemini 4 Hydrogen","Google",1.5,7.5,.075,1],
+["Gemini 3.8 Flash","Google",.75,3.75,.075,1,null,"Sube a 1,50 / 7,50 $ el 1 de enero de 2027"],
+["Gemini 3.1 Flash-Lite","Google",.25,1.5,.025,1],
+["DeepSeek V4 Pro","DeepSeek",1.32,3.96,null,0,null,"Precio en hora punta; fuera de punta, la mitad"],
+["DeepSeek Flash","DeepSeek",.3,1.2,.006,0,null,"Precio en hora punta; fuera de punta, la mitad"],
+["Grok 4.7","xAI",2,6,.5,0,{u:2e5,e:4,s:12,c:1}],
+["Grok 4.3","xAI",1.25,2.5,.2,0,{u:2e5,e:2.5,s:5,c:.4}],
+["Mistral Medium 3.5","Mistral",1.5,7.5,null,0],
+["Mistral Small 4","Mistral",.15,.6,null,0]
+].map(([n,p,e,s,c,b,l,a])=>({n,p,e,s,c,b,l,a}));
+const P=[
+["Chatbot web",3000,2500,250,60],
+["Agente de WhatsApp",5000,3000,200,70],
+["Resumir documentos",300,20000,800,0],
+["Artículos de blog",60,1500,2500,0],
+["Agente con mucho contexto",1000,60000,2000,80]
+];
+const FX={USD:1,EUR:.92};let C="USD";
+const provs=[...new Set(M.map(m=>m.p))];
+const $=id=>document.getElementById(id);
+let S={n:3000,tin:2500,tout:250,cache:60,batch:false,cur:"EUR",fx:{...FX},off:[],pre:0};
+try{const o=JSON.parse(localStorage.getItem("costeia")||"null");if(o)S={...S,...o,fx:{...FX,...(o.fx||{})}}}catch(e){}
+const save=()=>{try{localStorage.setItem("costeia",JSON.stringify(S))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=(v,small)=>{const o={style:"currency",currency:C};if(small||v<1)o.maximumSignificantDigits=3;else o.maximumFractionDigits=v<100?2:0;try{return new Intl.NumberFormat("es-ES",o).format(v)}catch(e){return v.toFixed(2)+" "+C}};
+const usd=v=>new Intl.NumberFormat("es-ES",{style:"currency",currency:"USD",maximumFractionDigits:3}).format(v);
+function cost(m){const t=m.l&&S.tin>m.l.u?{e:m.l.e,s:m.l.s,c:m.l.c}:m;const ce=t.c==null?t.e:t.c,c=S.cache/100;let per=(S.tin*(1-c)*t.e+S.tin*c*ce+S.tout*t.s)/1e6;if(S.batch&&m.b)per*=.5;return{per,mes:per*S.n,largo:t!==m}}
+function draw(){
+const r=S.fx[S.cur]||1;C=S.fx[S.cur]?S.cur:"USD";
+const rows=M.filter(m=>!S.off.includes(m.p)).map(m=>({m,...cost(m)})).sort((a,b)=>a.mes-b.mes);
+const max=Math.max(...rows.map(x=>x.mes),1e-9);
+if(!rows.length){$("best").innerHTML="<p>Activa al menos un proveedor.</p>";$("list").innerHTML="";return}
+const b=rows[0];
+$("best").innerHTML=`<p>Lo más barato para este uso</p><b>${money(b.mes*r)}/mes</b><p>${esc(b.m.n)} · ${esc(b.m.p)} · ${money(b.per*r,1)} por petición</p>`;
+$("list").innerHTML=rows.map(x=>`<li><div class="top"><span><strong>${esc(x.m.n)}</strong><em>${esc(x.m.p)}</em></span><span class="c">${money(x.mes*r)}</span></div><div class="bar"><i style="width:${Math.max(1.5,x.mes/max*100).toFixed(1)}%"></i></div><div class="sub">${money(x.per*r,1)} por petición${S.batch&&!x.m.b?" · sin descuento por lote":""}${x.largo?" · tarifa de contexto largo":""}${x.m.a?` · <span class="warn">${esc(x.m.a)}</span>`:""}</div></li>`).join("");
+const ex=M[2],ec=cost(ex);
+$("ej").textContent=`Con ${S.n.toLocaleString("es-ES")} peticiones al mes de ${S.tin.toLocaleString("es-ES")} tokens de entrada y ${S.tout.toLocaleString("es-ES")} de salida, y un ${S.cache} % de la entrada en caché, ${ex.n} costaría ${usd(ec.per)} por petición, es decir, unos ${usd(ec.mes)} al mes${C!=="USD"?` (${money(ec.mes*r)})`:""}.`;
+}
+function sync(){
+$("n").value=S.n;$("tin").value=S.tin;$("tout").value=S.tout;$("cache").value=S.cache;$("cacheV").textContent=S.cache+" %";$("batch").checked=S.batch;$("cur").value=S.cur;$("fx").value=S.fx[S.cur]||"";$("fxCur").textContent=S.cur;$("fx").disabled=S.cur==="USD";
+$("fxHint").textContent=S.cur==="USD"?"Las API cobran en dólares.":!S.fx[S.cur]?"Escribe el tipo de cambio de hoy; mientras tanto ves los precios en dólares.":"Tipo de cambio aproximado (dic. 2026): cámbialo por el de hoy si lo necesitas exacto.";
+[...$("presets").children].forEach((x,i)=>x.setAttribute("aria-pressed",i===S.pre));
+[...$("provs").children].forEach(x=>x.setAttribute("aria-pressed",!S.off.includes(x.textContent)));
+draw();save();
+}
+$("presets").innerHTML=P.map(p=>`<button type="button">${p[0]}</button>`).join("")+`<button type="button">Personalizado</button>`;
+$("provs").innerHTML=provs.map(p=>`<button type="button">${p}</button>`).join("");
+$("presets").addEventListener("click",e=>{const i=[...$("presets").children].indexOf(e.target);if(i<0)return;S.pre=i;if(P[i])[ ,S.n,S.tin,S.tout,S.cache]=P[i];sync()});
+$("provs").addEventListener("click",e=>{const p=e.target.textContent;if(!provs.includes(p))return;S.off=S.off.includes(p)?S.off.filter(x=>x!==p):[...S.off,p];sync()});
+const num=(id,k)=>$(id).addEventListener("input",()=>{const v=Math.max(0,+$(id).value||0);S[k]=v;S.pre=P.length;$("cacheV").textContent=S.cache+" %";[...$("presets").children].forEach((x,i)=>x.setAttribute("aria-pressed",i===S.pre));draw();save()});
+num("n","n");num("tin","tin");num("tout","tout");num("cache","cache");
+$("batch").addEventListener("change",()=>{S.batch=$("batch").checked;sync()});
+$("cur").addEventListener("change",()=>{S.cur=$("cur").value;sync()});
+$("fx").addEventListener("input",()=>{const v=+$("fx").value;S.fx[S.cur]=v>0?v:0;$("fxHint").textContent=v>0?"Tipo de cambio que has puesto tú.":"Escribe el tipo de cambio de hoy; mientras tanto ves los precios en dólares.";draw();save()});
+$("f").addEventListener("submit",e=>e.preventDefault());
+const pf=new Intl.NumberFormat("es-ES",{style:"currency",currency:"USD",minimumFractionDigits:0,maximumFractionDigits:3});const f=v=>v==null?"—":pf.format(v);
+$("tbl").innerHTML=M.map(m=>`<tr><td>${esc(m.n)}</td><td>${esc(m.p)}</td><td class="n">${f(m.e)}</td><td class="n">${f(m.c)}</td><td class="n">${f(m.s)}</td></tr>`).join("");
+sync();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://andresrendon.com/calculadoras/cuanto-cobrar">
+<title>Cuánto cobrar por un chatbot o agente de IA: calculadora (2026) · Andrés AI Studio</title>
+<meta name="description" content="Calcula el precio de montaje y la cuota mensual de un chatbot, agente de WhatsApp o automatización con IA: tus horas, el coste de la API, herramientas, margen e IVA.">
+<meta name="claude:search" content="Calculadora en español para saber cuánto cobrar a un cliente por un chatbot, un agente de WhatsApp o una automatización con inteligencia artificial. Metes tus horas, tu precio por hora, el modelo de IA, los mensajes al mes y tus herramientas, y te da el precio de montaje y la cuota mensual mínima y recomendada, con IVA. Para agencias de IA y freelancers que empiezan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eef6f1);--mute:light-dark(#555a63,#9db3a7);--g:#00a862;--g2:light-dark(#008a50,#2fd58b);--mist:light-dark(#eafaf2,#0d2117);--line:light-dark(#dfe6e2,#1d3a2b);--card:light-dark(#fff,#0b1c13)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.08;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.topnav{background:#0b0b10;color:#fff}
+.topnav .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:wrap}
+.topnav a{color:#fff;text-decoration:none;font-size:14px}
+.topnav .brand{font:700 16px "Space Grotesk",sans-serif}
+.topnav nav{display:flex;gap:16px;flex-wrap:wrap}
+.topnav nav a{opacity:.8;padding:8px 0}.topnav nav a[aria-current]{opacity:1;border-bottom:2px solid #00a862}
+</style>
+<div class="topnav"><div class="w"><a class="brand" href="/">Andrés AI Studio</a><nav><a href="/calculadoras">Calculadoras</a><a href="/calculadoras/coste-api">Coste de API</a><a href="/calculadoras/cuanto-cobrar" aria-current="page">Cuánto cobrar</a><a href="/jefefinal">Jefe Final</a></nav></div></div>
+
+<style>
+.hero{background:var(--g);color:#04140b;padding:34px 0 30px}
+.hero h1{font-size:clamp(30px,6vw,50px);max-width:20ch}
+.hero p{max-width:62ch;margin:12px 0 0;font-size:17px}
+.hero small{display:block;margin-top:10px;font-size:13px;opacity:.85}
+</style>
+<header class="hero"><div class="w">
+<h1>¿Cuánto cobrar por un chatbot o un agente de IA?</h1>
+<p>Calcula el precio de montaje y la cuota mensual para tu cliente, contando tus horas, el coste de la IA y tus herramientas.</p>
+<small>Costes de API con precios oficiales revisados el 15 de diciembre de 2026</small>
+</div></header>
+
+<style>
+.tool{display:grid;gap:22px;padding:26px 0 10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,400px) minmax(0,1fr)}}
+.ctrl{background:var(--mist);border-radius:14px;padding:18px}
+.ctrl h2,.res h2{font-size:20px;margin-bottom:12px}
+.ctrl h3{font-size:16px;margin:20px 0 2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chips button{font:500 14px Inter,sans-serif;min-height:40px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label{display:block;font-size:14px;font-weight:500;margin:12px 0 5px}
+label span{font-weight:400;color:var(--mute)}
+input,select{width:100%;font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+</style>
+<main class="w">
+<section class="tool" aria-label="Calculadora">
+<form class="ctrl" id="f" autocomplete="off">
+<h2>El proyecto</h2>
+<div class="chips" id="presets" role="group" aria-label="Tipo de proyecto"></div>
+<p class="hint">Cada tipo carga valores de ejemplo. Cámbialos por los tuyos.</p>
+
+<h3>Tu trabajo</h3>
+<div class="row2">
+<div><label for="hm">Horas de montaje</label><input id="hm" type="number" min="0" step="1" inputmode="numeric"></div>
+<div><label for="ph">Tu precio por hora</label><input id="ph" type="number" min="0" step="1" inputmode="decimal"></div>
+</div>
+<div class="row2">
+<div><label for="imp">Colchón de imprevistos <span>%</span></label><input id="imp" type="number" min="0" step="5" inputmode="numeric"></div>
+<div><label for="hx">Horas de mantenimiento <span>al mes</span></label><input id="hx" type="number" min="0" step="0.5" inputmode="decimal"></div>
+</div>
+
+<h3>La IA</h3>
+<label for="mod">Modelo</label>
+<select id="mod"></select>
+<div class="row2">
+<div><label for="n">Mensajes o tareas <span>al mes</span></label><input id="n" type="number" min="0" step="100" inputmode="numeric"></div>
+<div><label for="tin">Tokens por mensaje <span>entrada / salida</span></label><div class="row2" style="gap:6px"><input id="tin" type="number" min="0" step="100" aria-label="Tokens de entrada" inputmode="numeric"><input id="tout" type="number" min="0" step="50" aria-label="Tokens de salida" inputmode="numeric"></div></div>
+</div>
+
+<h3>Otros costes y margen</h3>
+<label for="tools">Herramientas al mes <span>(hosting, n8n o Make, WhatsApp Business, etc.)</span></label>
+<input id="tools" type="number" min="0" step="1" inputmode="decimal">
+<div class="row2">
+<div><label for="mg">Margen sobre costes <span>%</span></label><input id="mg" type="number" min="0" step="5" inputmode="numeric"></div>
+<div><label for="iva">Impuesto <span>(IVA en España: 21 %)</span></label><input id="iva" type="number" min="0" step="1" inputmode="numeric"></div>
+</div>
+<div class="row2">
+<div><label for="cur">Moneda</label><select id="cur"><option value="EUR">Euro (EUR)</option><option value="USD">Dólar (USD)</option><option value="MXN">Peso mexicano (MXN)</option><option value="COP">Peso colombiano (COP)</option><option value="ARS">Peso argentino (ARS)</option><option value="CLP">Peso chileno (CLP)</option><option value="PEN">Sol peruano (PEN)</option></select></div>
+<div><label for="fx">1 dólar = <span id="fxCur"></span></label><input id="fx" type="number" min="0" step="0.01" inputmode="decimal"></div>
+</div>
+<p class="hint" id="fxHint"></p>
+</form>
+
+<style>
+.big{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:600px){.big{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.card{background:var(--ink);color:var(--bg);border-radius:14px;padding:18px 20px}
+.card.alt{background:var(--g);color:#04140b}
+.card p{margin:0;font-size:14px;opacity:.85}
+.card b{display:block;font:700 clamp(32px,6vw,46px)/1.05 "Space Grotesk",sans-serif;margin:4px 0}
+.split{margin-top:18px}
+.split h2{font-size:20px;margin-bottom:10px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.line span:last-child{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.line.tot{border-bottom:2px solid var(--ink);font-weight:600}
+.stack{height:14px;border-radius:7px;display:flex;overflow:hidden;background:var(--mist);margin:14px 0 6px}
+.stack i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
+.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.warn{color:light-dark(#9a5b00,#f0b45a);font-size:14px}
+</style>
+<div class="res" aria-live="polite">
+<div class="big">
+<div class="card"><p>Montaje (pago único)</p><b id="oMont"></b><p id="oMontIva"></p></div>
+<div class="card alt"><p>Cuota mensual recomendada</p><b id="oCuota"></b><p id="oCuotaIva"></p></div>
+</div>
+<p class="warn" id="warn"></p>
+<style>.jfbox{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}.jfbox p{margin:0;font-size:15px}.jfbox button{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:#C6F432;color:#16161D;cursor:pointer}</style>
+<div class="jfbox"><p id="jfproj">Guarda este presupuesto y lo tendrás a mano en Jefe Final.</p><button type="button" id="jfsave">Guardar en Jefe Final</button><p id="jfmsg" style="flex-basis:100%;font-size:14px;color:var(--mute)" aria-live="polite" hidden></p></div>
+<!-- AdSense: bloque manual aquí (bajo el resultado). Sin anuncios automáticos. -->
+
+<div class="split">
+<h2>De qué sale la cuota mensual</h2>
+<div class="stack" id="bar"></div>
+<div class="leg" id="leg"></div>
+<div id="lines" style="margin-top:10px"></div>
+</div>
+
+<div class="split">
+<h2>El primer año con este cliente</h2>
+<div id="year"></div>
+</div>
+</div>
+</section>
+
+<style>
+.prose{max-width:760px;padding:30px 0 6px}
+.prose h2{font-size:clamp(24px,4vw,32px);margin:28px 0 10px}
+.prose p{max-width:68ch}
+.formula{background:var(--mist);border-radius:12px;padding:14px 16px;font-size:15px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer;min-height:32px}
+details p{margin:8px 0 0}
+</style>
+<section class="prose">
+<h2>Cómo se calcula el precio</h2>
+<p class="formula">Montaje = horas de montaje × precio por hora × (1 + imprevistos)<br>Cuota mínima = coste de la IA + herramientas + horas de mantenimiento × precio por hora<br>Cuota recomendada = cuota mínima × (1 + margen)</p>
+<p>La <b>cuota mínima</b> es lo que te cuesta mantener el proyecto: por debajo de eso pierdes dinero. La <b>recomendada</b> añade tu margen, que cubre el soporte, los meses con más uso y el riesgo de que suban los precios de la IA.</p>
+<p id="ej"></p>
+
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cobro el montaje o solo una cuota mensual?</summary><p>Lo habitual es combinar los dos: un pago al empezar que cubre tu trabajo de montaje y una cuota mensual por mantenerlo funcionando. Si el cliente no quiere pagar montaje, puedes repartirlo en la cuota con una permanencia mínima.</p></details>
+<details><summary>¿Le paso al cliente el coste de la API tal cual?</summary><p>Mejor inclúyelo en una cuota cerrada con un límite de mensajes al mes, y cobra aparte si lo supera. Así el cliente sabe lo que paga y tú no pierdes dinero si el uso se dispara.</p></details>
+<details><summary>¿Qué precio por hora pongo?</summary><p>Depende de tu experiencia y de tu mercado. Empieza por lo que necesitas ganar al mes dividido entre las horas que de verdad puedes facturar, que suelen ser bastantes menos que las que trabajas.</p></details>
+<details><summary>¿Qué modelo uso para el agente del cliente?</summary><p>Para atender preguntas de clientes suele bastar un modelo económico, y el coste de la IA queda muy por debajo del resto. Reserva los modelos caros para tareas de razonamiento o documentos complejos.</p></details>
+<details><summary>¿Tengo que cobrar IVA?</summary><p>En España, como autónomo, normalmente facturas con un 21 % de IVA a empresas y negocios españoles; con clientes de otros países cambia. En Latinoamérica cada país tiene su impuesto. Consúltalo con tu gestor: esta calculadora solo lo suma para que veas el total.</p></details>
+</section>
+</main>
+<style>
+.jf{background:#14141B;color:#fff;padding:34px 0;margin-top:30px}
+.jf h2{font:700 clamp(24px,4vw,34px)/1.1 "Space Grotesk",sans-serif;max-width:24ch}
+.jf p{color:#C7C7CC;max-width:60ch}
+.jf a.b{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;background:#C6F432;color:#16161D;font-weight:600;text-decoration:none;margin:6px 10px 0 0}
+.jf a.l{color:#C6F432}
+</style>
+<section class="jf"><div class="w">
+<h2>¿Montando tu app o tu agencia de IA y se te atasca?</h2>
+<p>Jefe Final detecta cuándo estás a punto de abandonar un proyecto hecho con Claude, ChatGPT o Gemini y te da la ayuda justa para terminarlo.</p>
+<a class="b" href="/jefefinal">Analizar mi proyecto en Jefe Final</a> <a class="l" href="/calculadoras/coste-api">O compara el coste de cada modelo de IA →</a>
+</div></section>
+
+
+<style>
+footer a{color:var(--g2)}footer{background:var(--mist);margin-top:30px;padding:24px 0;font-size:14px;color:var(--mute)}
+</style>
+<footer><div class="w"><p><a href="/aviso-legal">Aviso legal</a> · <a href="/politica-privacidad">Privacidad</a> · <a href="/politica-cookies">Cookies</a> · Hecho por <a href="/">Andrés AI Studio</a></p><p>Los valores de ejemplo (horas, precio por hora, herramientas, margen) son orientativos: ajústalos a tu caso. Los precios de las API vienen de las páginas de precios de cada proveedor, en dólares, consultadas entre el 4 y el 15 de diciembre de 2026. Información orientativa, no asesoramiento fiscal.</p></div></footer>
+
+<script>
+{
+const MOD=[["Claude Haiku 5.5",.1,.5,{u:1e5,e:.5,s:2.5}],["GPT-6 Luna",.1,.5],["Gemini 3.1 Flash-Lite",.25,1.5],["DeepSeek Flash",.3,1.2],["GPT-6.1 Terra",1,5],["Gemini 4 Hydrogen",1.5,7.5],["Claude Sonnet 5.5",2,10],["GPT-6.2 Sol",2,10],["Claude Opus 5.5",4,20]];
+const P=[
+{t:"Chatbot web",hm:10,hx:1,n:3000,tin:2500,tout:250,tools:15},
+{t:"Agente de WhatsApp",hm:20,hx:2,n:5000,tin:3000,tout:200,tools:40},
+{t:"Automatización",hm:15,hx:1,n:1000,tin:4000,tout:600,tools:25},
+{t:"Agente a medida",hm:40,hx:4,n:5000,tin:8000,tout:800,tools:60}
+];
+const FX={USD:1,EUR:.92};let C="EUR";
+const $=id=>document.getElementById(id);
+let S={pre:1,...P[1],ph:35,imp:20,mod:0,mg:40,iva:21,cur:"EUR",fx:{...FX}};
+try{const o=JSON.parse(localStorage.getItem("cobraria")||"null");if(o)S={...S,...o,fx:{...FX,...(o.fx||{})}}}catch(e){}
+const save=()=>{try{localStorage.setItem("cobraria",JSON.stringify(S))}catch(e){}};
+const money=v=>{const o={style:"currency",currency:C,maximumFractionDigits:v<10?2:0};try{return new Intl.NumberFormat("es-ES",o).format(v)}catch(e){return Math.round(v)+" "+C}};
+const fmtN=v=>v.toLocaleString("es-ES");let L={};
+const jf=(()=>{try{return JSON.parse(localStorage.getItem("jf-last")||"null")}catch(e){return null}})();
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function apiUSD(){const m=MOD[S.mod]||MOD[0];let e=m[1],s=m[2];if(m[3]&&S.tin>m[3].u){e=m[3].e;s=m[3].s}return S.n*(S.tin*e+S.tout*s)/1e6}
+function draw(){
+const fx=S.fx[S.cur];C=S.cur;
+const api=fx?apiUSD()*fx:0;
+const mant=S.hx*S.ph,coste=api+S.tools+mant,cuota=coste*(1+S.mg/100),mont=S.hm*S.ph*(1+S.imp/100),k=1+S.iva/100;L={mont,cuota,coste,api};
+$("warn").textContent=fx?"":"Escribe el tipo de cambio del dólar para sumar el coste de la IA; ahora mismo no está incluido.";
+$("oMont").textContent=money(mont);$("oMontIva").textContent=S.iva?`${money(mont*k)} con ${S.iva} % de impuesto`:"Sin impuestos";
+$("oCuota").textContent=money(cuota)+"/mes";$("oCuotaIva").textContent=(S.iva?`${money(cuota*k)} con ${S.iva} % de impuesto`:"Sin impuestos")+` · mínima: ${money(coste)}`;
+const parts=[["Coste de la IA",api,"#7fd8ae"],["Herramientas",S.tools,"#3c7d5d"],["Tu mantenimiento",mant,"#0b0b10"],["Tu margen",cuota-coste,"#00a862"]];
+$("bar").innerHTML=cuota>0?parts.map(p=>`<i style="width:${(p[1]/cuota*100).toFixed(2)}%;background:${p[2]}" title="${p[0]}"></i>`).join(""):"";
+$("leg").innerHTML=parts.map(p=>`<span style="--c:${p[2]}">${p[0]}</span>`).join("");
+$("lines").innerHTML=parts.map(p=>`<div class="line"><span>${p[0]}</span><span>${money(p[1])}</span></div>`).join("")+`<div class="line tot"><span>Cuota recomendada</span><span>${money(cuota)}</span></div>`;
+const queda=cuota-api-S.tools;
+$("year").innerHTML=[["Cobras de montaje",mont],["Cobras en 12 cuotas",cuota*12],["Pagas de IA y herramientas",-(api+S.tools)*12],["Te queda por tu trabajo",mont+queda*12]].map((r,i)=>`<div class="line${i===3?" tot":""}"><span>${r[0]}</span><span>${money(r[1])}</span></div>`).join("")+`<p class="hint">Sin impuestos. Es lo que te queda antes de tus gastos de autónomo.</p>`;
+const m=MOD[S.mod]||MOD[0];
+$("ej").textContent=`Ejemplo con los valores de arriba: ${fmtN(S.n)} mensajes al mes con ${m[0]} cuestan unos ${money(api)} de IA. Sumando ${money(S.tools)} de herramientas y ${fmtN(S.hx)} h de mantenimiento a ${money(S.ph)} la hora, la cuota mínima es ${money(coste)} y, con un ${S.mg} % de margen, la recomendada es ${money(cuota)} al mes.`;
+}
+function sync(){
+for(const k of["hm","ph","imp","hx","n","tin","tout","tools","mg","iva"])$(k).value=S[k];
+$("mod").value=S.mod;$("cur").value=S.cur;$("fx").value=S.fx[S.cur]||"";$("fxCur").textContent=S.cur;$("fx").disabled=S.cur==="USD";
+$("fxHint").textContent=S.cur==="USD"?"Las API cobran en dólares.":S.fx[S.cur]?"Tipo de cambio aproximado: cámbialo por el de hoy.":"Escribe cuántos "+S.cur+" vale hoy 1 dólar.";
+[...$("presets").children].forEach((x,i)=>x.setAttribute("aria-pressed",i===S.pre));
+draw();save();
+}
+$("presets").innerHTML=P.map(p=>`<button type="button">${p.t}</button>`).join("");
+$("mod").innerHTML=MOD.map((m,i)=>`<option value="${i}">${m[0]} (${m[1]} $ / ${m[2]} $ por millón)</option>`).join("");
+$("presets").addEventListener("click",e=>{const i=[...$("presets").children].indexOf(e.target);if(i<0)return;const {t,...v}=P[i];S={...S,...v,pre:i};sync()});
+for(const k of["hm","ph","imp","hx","n","tin","tout","tools","mg","iva"])$(k).addEventListener("input",()=>{S[k]=Math.max(0,+$(k).value||0);draw();save()});
+$("mod").addEventListener("change",()=>{S.mod=+$("mod").value;draw();save()});
+$("cur").addEventListener("change",()=>{S.cur=$("cur").value;sync()});
+$("fx").addEventListener("input",()=>{const v=+$("fx").value;S.fx[S.cur]=v>0?v:0;draw();save()});
+$("f").addEventListener("submit",e=>e.preventDefault());
+if(jf&&jf.proj)$("jfproj").innerHTML=`Tu proyecto en Jefe Final: <b>${esc(jf.proj)}</b>`;
+$("jfsave").addEventListener("click",()=>{
+const m=MOD[S.mod]||MOD[0];
+const r={proj:jf&&jf.proj||"",tipo:(P[S.pre]||{}).t||"Proyecto a medida",montaje:Math.round(L.mont),cuota:Math.round(L.cuota),minima:Math.round(L.coste),ia:Math.round(L.api*100)/100,moneda:C,iva:S.iva,modelo:m[0],fecha:new Date().toLocaleDateString("es-ES")};
+let ok=true;try{localStorage.setItem("jf-presupuesto",JSON.stringify(r))}catch(e){ok=false}
+const msg=$("jfmsg");msg.hidden=false;
+msg.innerHTML=ok?'Guardado en este navegador. <a href="/jefefinal#calculadoras">Verlo en Jefe Final</a>':"Tu navegador no deja guardar datos aquí. Apunta los números o haz una captura.";
+});
+sync();
+}
+</script>
+</body>
+</html>

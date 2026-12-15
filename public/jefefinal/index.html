@@ -314,6 +314,15 @@ ol{padding-left:22px;margin:8px 0}ol li{margin:6px 0}
 .lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .lib .kit{margin:0;background:var(--w);border-color:transparent}
 </style>
+<section class="how" id="calculadoras"><div class="wrap">
+ <div class="eyebrow">Herramientas</div>
+ <h2>Saca las cuentas de tu proyecto</h2>
+ <p style="color:var(--mut);margin:-14px 0 20px;max-width:62ch">Antes de cobrar, saber cuánto te cuesta. Dos calculadoras gratis para apps y agentes hechos con IA.</p>
+ <div id="presu"></div>
+ <a class="kit" href="/calculadoras/coste-api"><div class="ai-t">Calculadora</div><b>¿Cuánto me cuesta la IA al mes?</b><span>Compara la API de Claude, GPT, Gemini, DeepSeek, Grok y Mistral con tus mensajes reales.</span></a>
+ <a class="kit" href="/calculadoras/cuanto-cobrar"><div class="ai-t">Calculadora</div><b>¿Cuánto cobro a mi cliente?</b><span>Precio de montaje y cuota mensual de un chatbot, agente o automatización. Guarda el resultado aquí.</span></a>
+</div></section>
+
 <section class="how"><div class="wrap">
  <div class="eyebrow">Arsenal</div>
  <h2>Los kits de skills más usados</h2>
@@ -373,7 +382,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 </div></section>
 <footer><div class="wrap">
  <a class="mark" href="#top"><b>JEFE <span>FINAL</span></b><small>— AI STUDIO —</small></a>
- <span>Hecho por Andrés AI Studio · <a href="https://andresrendon.com">andresrendon.com</a></span>
+ <span>Hecho por Andrés AI Studio · <a href="https://andresrendon.com">andresrendon.com</a> · <a href="/calculadoras">Calculadoras de IA</a></span>
 </div></footer>
 
 <script>
@@ -417,6 +426,13 @@ $('days').addEventListener('input',e=>$('dv').textContent=e.target.value);
 const kitCard=k=>{const x=KITS[k];return `<a class="kit" href="https://github.com/${x.r}" target="_blank" rel="noopener"><div class="ai-t">${x.ai}</div><b>${x.r}</b><span>${x.d}</span></a>`};
 $('lib').innerHTML=Object.keys(KITS).map(kitCard).join('');
 
+// presupuesto guardado desde /calculadoras/cuanto-cobrar (mismo navegador)
+{const p=store.get('jf-presupuesto');
+ if(p&&typeof p==='object'){
+  const cur=/^[A-Z]{3}$/.test(p.moneda)?p.moneda:'EUR';
+  const m=v=>{const n=Number(v)||0;try{return new Intl.NumberFormat('es-ES',{style:'currency',currency:cur,maximumFractionDigits:0}).format(n)}catch{return Math.round(n)+' '+cur}};
+  $('presu').innerHTML=`<div class="boss" style="margin:0 0 14px;background:var(--dark);color:#fff;flex-wrap:wrap"><div style="flex:1 1 240px"><small style="color:#A1A1AA">Tu presupuesto guardado${p.fecha?' · '+esc(p.fecha):''}${p.proj?' · '+esc(p.proj):''}</small><b style="font-size:20px">${m(p.montaje)} de montaje + ${m(p.cuota)}/mes</b><small style="color:#A1A1AA">${esc(p.tipo)} · ${esc(p.modelo)} · cuota mínima ${m(p.minima)}${Number(p.iva)?' · sin '+esc(p.iva)+' % de impuesto':''}</small></div><a href="/calculadoras/cuanto-cobrar" style="color:var(--acc)">Recalcular</a></div>`;
+ }}
 // recuperar la última partida
 const last=store.get('jf-last');
 if(last){$('proj').value=last.proj||'';$('stage').value=last.stage||'code';$('days').value=last.days||7;$('dv').textContent=$('days').value;ai=last.ai||0;[...$('ais').children].forEach((c,i)=>c.setAttribute('aria-pressed',i===ai));(last.sigs||[]).forEach(s=>{const i=$('sigs').querySelector(`input[value="${s}"]`);if(i)i.checked=true})}
@@ -478,7 +494,7 @@ function aidsHTML(st,proj,order){
   weak:`<h3>Un jefe más débil</h3><div id="weak"><ol><li>Escribe en una frase qué tiene que funcionar hoy.</li><li>Pide a la IA solo ese trozo, en un chat nuevo.</li><li>Pruébalo, guarda (commit) y para. Mañana el siguiente.</li></ol></div><button id="ask">Que la IA me divida este jefe</button>`,
   prompt:`<h3>Ayuda en el camino</h3><p style="margin:0">Prompt listo para pegar en ${esc(AIS[ai][1])}:</p><pre id="pr">${esc(prompt(st,proj))}</pre><button class="cp" data-c="pr">Copiar prompt</button>`
  };
- return order.map((k,i)=>`<div class="aid"><div class="n">AYUDA ${i+1}${i===0&&order.learned?' · LA QUE MÁS FUNCIONÓ A OTROS':''}</div>${A[k]}</div>`).join('');
+ return order.map((k,i)=>`<div class="aid"><div class="n">AYUDA ${i+1}${i===0&&order.learned?' · LA QUE MÁS FUNCIONÓ A OTROS':''}</div>${A[k]}</div>`).join('')+(['pay','sell','users'].includes(st.id)?`<div class="aid"><div class="n">HERRAMIENTA</div><h3>Ponle precio</h3><p style="margin:0">Si te frena no saber cuánto cobrar, calcula el montaje y la cuota mensual con tus horas y el coste real de la IA.</p><a class="kit" href="/calculadoras/cuanto-cobrar"><b>Calcular cuánto cobrar</b><span>Gratis · el resultado se guarda en tu partida</span></a></div>`:'');
 }
 
 $('go').addEventListener('click',async()=>{
