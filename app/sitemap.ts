@@ -4,7 +4,7 @@ import { siteUrl } from "@/lib/utils";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const staticRoutes = ["/", "/servicios", "/nichos", "/sectores", "/barcelona", "/proyectos", "/sobre-mi", "/auditoria-aeo", "/auditoria-gratis", "/contacto", "/blog", "/calculadoras", "/calculadoras/coste-api", "/calculadoras/cuanto-cobrar"];
+  const staticRoutes = ["/", "/servicios", "/nichos", "/sectores", "/barcelona", "/proyectos", "/sobre-mi", "/auditoria-aeo", "/auditoria-gratis", "/contacto", "/blog", "/calculadoras", "/calculadoras/coste-api", "/calculadoras/cuanto-cobrar", "/calculadoras/rentabilidad-agencia", "/calculadoras/que-plan-ia"];
   const caseRoutes = ["/casos/barberiaos"];
   const legalRoutes = ["/aviso-legal", "/politica-privacidad", "/politica-cookies", "/terminos-condiciones"];
   return [

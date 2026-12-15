@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://andresrendon.com/calculadoras/que-plan-ia">
+<title>¿Qué plan de IA me conviene? Claude, ChatGPT o Gemini (2026) · Andrés AI Studio</title>
+<meta name="description" content="Compara Claude Pro, Max y Ultra, ChatGPT Go, Plus y Pro y Google AI Pro y Ultra. Responde tres preguntas y descubre qué plan de IA te conviene, y cuánto gastas al año.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eef6f1);--mute:light-dark(#555a63,#9db3a7);--g:#00a862;--g2:light-dark(#008a50,#2fd58b);--mist:light-dark(#eafaf2,#0d2117);--line:light-dark(#dfe6e2,#1d3a2b);--card:light-dark(#fff,#0b1c13)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.08;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.topnav{background:#0b0b10;color:#fff}
+.topnav .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:wrap}
+.topnav a{color:#fff;text-decoration:none;font-size:14px}
+.topnav .brand{font:700 16px "Space Grotesk",sans-serif}
+.topnav nav{display:flex;gap:16px;flex-wrap:wrap}
+.topnav nav a{opacity:.8;padding:8px 0}
+.hero{background:var(--g);color:#04140b;padding:34px 0 30px}
+.hero h1{font-size:clamp(30px,6vw,50px);max-width:20ch}
+.hero p{max-width:62ch;margin:12px 0 0;font-size:17px}
+.hero small{display:block;margin-top:10px;font-size:13px;opacity:.85}
+.tool{display:grid;gap:22px;padding:26px 0 10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,400px) minmax(0,1fr)}}
+.ctrl{background:var(--mist);border-radius:14px;padding:18px}
+.ctrl h2,.res h2{font-size:20px;margin-bottom:12px}
+.ctrl h3{font-size:16px;margin:20px 0 2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chips button{font:500 14px Inter,sans-serif;min-height:40px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label{display:block;font-size:14px;font-weight:500;margin:12px 0 5px}
+label span{font-weight:400;color:var(--mute)}
+input,select{width:100%;font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--g)}
+:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.big{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:600px){.big{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.card{background:var(--ink);color:var(--bg);border-radius:14px;padding:18px 20px}
+.card.alt{background:var(--g);color:#04140b}
+.card p{margin:0;font-size:14px;opacity:.85}
+.card b{display:block;font:700 clamp(30px,6vw,44px)/1.05 "Space Grotesk",sans-serif;margin:4px 0}
+.split{margin-top:18px}
+.split h2{font-size:20px;margin-bottom:10px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.line span:last-child{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.line.tot{border-bottom:2px solid var(--ink);font-weight:600}
+.bar{height:10px;border-radius:5px;background:var(--mist);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g)}
+.warn{color:light-dark(#9a5b00,#f0b45a);font-size:14px}
+.prose{max-width:760px;padding:30px 0 6px}
+.prose h2{font-size:clamp(24px,4vw,32px);margin:28px 0 10px}
+.prose p{max-width:68ch}
+.formula{background:var(--mist);border-radius:12px;padding:14px 16px;font-size:15px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer;min-height:32px}
+details p{margin:8px 0 0}
+</style>
+<div class="topnav"><div class="w"><a class="brand" href="/">Andrés AI Studio</a><nav><a href="/calculadoras">Calculadoras</a><a href="/calculadoras/coste-api">Coste de API</a><a href="/calculadoras/cuanto-cobrar">Cuánto cobrar</a><a href="/jefefinal">Jefe Final</a></nav></div></div>
+<header class="hero"><div class="w">
+<h1>¿Qué plan de IA te conviene: Claude, ChatGPT o Gemini?</h1>
+<p>Responde tres preguntas y te decimos qué nivel de plan encaja con tu uso. Debajo, suma lo que ya pagas en IA al mes y al año.</p>
+<small>Precios oficiales en EE. UU., sin impuestos · revisados el 15 de diciembre de 2026</small>
+</div></header>
+<style>
+.opt{display:grid;gap:8px}
+.opt button{font:500 15px Inter,sans-serif;text-align:left;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opt button[aria-pressed=true]{border:2px solid var(--g);background:light-dark(#fff,#0b1c13);font-weight:600}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:15px}
+.pl{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.pl b{font-family:"Space Grotesk",sans-serif;font-size:19px}
+.pl .p{font:700 20px "Space Grotesk",sans-serif;white-space:nowrap}
+.pl small{display:block;flex-basis:100%;color:var(--mute);font-size:14px}
+.pl.top{border:2px solid var(--g)}
+.sum label.row{display:flex;gap:10px;align-items:center;justify-content:space-between;font-weight:400;font-size:15px;padding:8px 0;border-bottom:1px solid var(--line);margin:0}
+.sum label.row span{color:var(--ink)}
+.sum .cols{display:grid;gap:0 24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.sum .cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sum h3{font-size:17px;margin:16px 0 4px}
+</style>
+<main class="w">
+<section class="tool" aria-label="Recomendador">
+<form class="ctrl" id="f" autocomplete="off">
+<h2>Tu uso</h2>
+<label>¿Cuánto usas la IA?</label>
+<div class="opt" id="q1" role="group" aria-label="Cuánto la usas"></div>
+<label>¿Para qué sobre todo?</label>
+<div class="opt" id="q2" role="group" aria-label="Para qué la usas"></div>
+<label class="chk"><input type="checkbox" id="lim"> Ya me quedo sin mensajes o me corta los límites</label>
+<label for="cur">Ver precios en</label>
+<select id="cur"><option value="USD">Dólares (precio oficial)</option><option value="EUR">Euros (aproximado)</option></select>
+</form>
+<div class="res" aria-live="polite">
+<div class="card alt"><p>Tu nivel de plan</p><b id="tier"></b><p id="tierWhy"></p></div>
+<div class="split"><h2>Las opciones de ese nivel</h2><div id="opts"></div>
+<p class="hint">Las tres hacen casi de todo; el orden depende de para qué la usas. Pruébalas en su versión gratis antes de pagar.</p></div>
+<!-- AdSense: bloque manual aquí (bajo el resultado). Sin anuncios automáticos. -->
+</div>
+</section>
+
+<section class="sum" style="padding:10px 0 0">
+<h2 style="font-size:clamp(24px,4vw,32px);margin-bottom:6px">¿Cuánto gastas en IA?</h2>
+<p class="hint" style="font-size:15px;margin-bottom:6px">Marca los planes que pagas y mira el total.</p>
+<div class="big" style="margin:12px 0"><div class="card"><p>Al mes</p><b id="sM"></b></div><div class="card"><p>Al año</p><b id="sY"></b><p id="sTip"></p></div></div>
+<div class="cols" id="sum"></div>
+</section>
+
+<section class="prose">
+<h2>Precios de los planes de IA</h2>
+<p>Claude tiene Pro a 20 $ al mes (o 200 $ al año), Max a 100 $ con cinco veces el uso de Pro y Ultra a 200 $. ChatGPT tiene Go a 8 $ (puede mostrar anuncios), Plus a 20 $ y Pro a 100, 200 o 500 $. Google tiene AI Plus a 7,99 $, AI Pro a 19,99 $ y AI Ultra a 99,99 o 199,99 $.</p>
+<p>En España y Latinoamérica el precio cambia: se cobra en moneda local, con impuestos, y a veces es distinto en la app del móvil. Mira el precio final en la página de cada uno antes de pagar.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Plan o API: qué necesito?</summary><p>El plan es para usar la IA tú mismo en su app. Si quieres meter la IA dentro de tu web, tu app o un agente para clientes, eso se paga aparte por uso: calcúlalo en la <a href="/calculadoras/coste-api">calculadora de coste de API</a>.</p></details>
+<details><summary>¿Merece la pena pagar dos planes?</summary><p>Solo si de verdad usas los dos cada semana. Mucha gente paga dos planes de 20 $ y usa uno: con un plan más alto de una sola IA suele tener más uso por el mismo dinero.</p></details>
+<details><summary>¿Cuándo subir al plan de 100 $?</summary><p>Cuando te quedas sin uso casi todas las semanas, sobre todo si programas con agentes como Claude Code o Codex. Si te pasa de vez en cuando, espera a que se renueve el límite.</p></details>
+<details><summary>¿Hay descuento anual?</summary><p>Claude Pro tiene pago anual de 200 $ (unos 17 $ al mes). Los planes Max y Ultra de Claude y los planes de ChatGPT se pagan mes a mes.</p></details>
+</section>
+</main>
+<style>
+.jf{background:#14141B;color:#fff;padding:34px 0;margin-top:30px}
+.jf h2{font:700 clamp(24px,4vw,34px)/1.1 "Space Grotesk",sans-serif;max-width:24ch}
+.jf p{color:#C7C7CC;max-width:60ch}
+.jf a.b{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;background:#C6F432;color:#16161D;font-weight:600;text-decoration:none;margin:6px 10px 0 0}
+.jf a.l{color:#C6F432}
+footer{background:var(--mist);padding:24px 0;font-size:14px;color:var(--mute)}
+footer a{color:var(--g2)}
+</style>
+<section class="jf"><div class="w">
+<h2>¿Montando tu app o tu agencia de IA y se te atasca?</h2>
+<p>Jefe Final detecta cuándo estás a punto de abandonar un proyecto hecho con Claude, ChatGPT o Gemini y te da la ayuda justa para terminarlo.</p>
+<a class="b" href="/jefefinal">Analizar mi proyecto en Jefe Final</a> <a class="l" href="/calculadoras/coste-api">¿Necesitas la API en vez de un plan? →</a>
+</div></section>
+<footer><div class="w"><p>Precios en dólares de EE. UU. sin impuestos, tomados de las páginas de precios de Anthropic, OpenAI y Google y de guías que las citan, revisados el 15 de diciembre de 2026. El cambio a euros es aproximado. Los planes cambian a menudo: comprueba el precio final antes de pagar.</p><p><a href="/aviso-legal">Aviso legal</a> · <a href="/politica-privacidad">Privacidad</a> · <a href="/politica-cookies">Cookies</a> · Hecho por <a href="/">Andrés AI Studio</a></p></div></footer>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+const FX=.92;
+const PL=[
+["Claude","Gratis",0],["Claude","Pro",20,"200 $ al año, unos 17 $ al mes"],["Claude","Max",100,"5 veces el uso de Pro"],["Claude","Ultra",200,"Sin límite de 5 horas en cuentas verificadas"],
+["ChatGPT","Gratis",0],["ChatGPT","Go",8,"Puede mostrar anuncios"],["ChatGPT","Plus",20],["ChatGPT","Pro 100",100],["ChatGPT","Pro 200",200],["ChatGPT","Pro 500",500],
+["Google","Gratis",0],["Google","AI Plus",7.99,"200 GB de almacenamiento"],["Google","AI Pro",19.99,"5 TB de almacenamiento"],["Google","AI Ultra 100",99.99,"5 veces el uso de AI Pro"],["Google","AI Ultra 200",199.99,"20 veces el uso de AI Pro"]
+];
+const TIERS=[
+{n:"Gratis",why:"Para usarla unas veces por semana, los planes gratis bastan.",p:{Claude:"Gratis",ChatGPT:"Gratis",Google:"Gratis"}},
+{n:"Básico, unos 8 $/mes",why:"Usas poco pero el gratis se te queda corto.",p:{Claude:"Pro",ChatGPT:"Go",Google:"AI Plus"}},
+{n:"Estándar, unos 20 $/mes",why:"El plan que encaja con la mayoría de gente que usa la IA a diario.",p:{Claude:"Pro",ChatGPT:"Plus",Google:"AI Pro"}},
+{n:"Avanzado, unos 100 $/mes",why:"Para muchas horas al día o agentes de código que gastan mucho uso.",p:{Claude:"Max",ChatGPT:"Pro 100",Google:"AI Ultra 100"}},
+{n:"Máximo, unos 200 $/mes",why:"Para trabajar con agentes casi todo el día sin cortes.",p:{Claude:"Ultra",ChatGPT:"Pro 200",Google:"AI Ultra 200"}}
+];
+const Q1=["Unas veces por semana","Cada día, un rato","Muchas horas al día","Agentes trabajando casi todo el día"];
+const Q2=[
+["Escribir, resumir y consultas",["Claude","ChatGPT","Google"],{}],
+["Programar y crear apps",["Claude","ChatGPT","Google"],{Claude:"Incluye Claude Code desde Pro",ChatGPT:"Incluye Codex",Google:"Incluye Antigravity"}],
+["Imágenes y vídeo",["ChatGPT","Google","Claude"],{ChatGPT:"Genera imágenes en el chat",Google:"Genera imágenes y vídeo",Claude:"Mejor para texto y código que para imágenes"}],
+["Trabajo con Gmail, Drive y Docs",["Google","Claude","ChatGPT"],{Google:"Dentro de Gmail, Docs y Drive, con almacenamiento"}]
+];
+let S={u:1,p:0,lim:false,cur:"USD",have:[]};
+try{const o=JSON.parse(localStorage.getItem("planesia")||"null");if(o)S={...S,...o}}catch(e){}
+const save=()=>{try{localStorage.setItem("planesia",JSON.stringify(S))}catch(e){}};
+const money=v=>{const c=S.cur,x=c==="EUR"?v*FX:v;try{return new Intl.NumberFormat("es-ES",{style:"currency",currency:c,maximumFractionDigits:x%1?2:0}).format(x)}catch(e){return x+" "+c}};
+const find=(prov,n)=>PL.find(x=>x[0]===prov&&x[1]===n);
+function tier(){let t=[0,2,2,3][S.u];if(S.lim)t=[1,2,3,4][S.u];if(S.u===2&&!S.lim)t=2;if(S.u===3&&S.lim)t=4;return t}
+function draw(){
+[...$("q1").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===S.u));
+[...$("q2").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===S.p));
+$("lim").checked=S.lim;$("cur").value=S.cur;
+const T=TIERS[tier()],q=Q2[S.p];
+$("tier").textContent=T.n;$("tierWhy").textContent=T.why;
+$("opts").innerHTML=q[1].map((prov,i)=>{const pl=find(prov,T.p[prov]);const note=[q[2][prov],pl[3]].filter(Boolean).join(" · ");return `<div class="pl${i===0?" top":""}"><b>${prov} ${pl[1]}</b><span class="p">${pl[2]?money(pl[2])+"/mes":"0"}</span>${note?`<small>${note}</small>`:""}</div>`}).join("");
+const tot=S.have.reduce((a,i)=>a+(PL[i]?PL[i][2]:0),0);
+$("sM").textContent=money(tot);$("sY").textContent=money(tot*12);
+const paid=S.have.filter(i=>PL[i]&&PL[i][2]>0).length;
+$("sTip").textContent=paid>1?"Pagas más de un plan: ¿usas todos cada semana? Juntarlo en uno puede salirte mejor.":"";
+save();
+}
+$("q1").innerHTML=Q1.map(t=>`<button type="button">${t}</button>`).join("");
+$("q2").innerHTML=Q2.map(q=>`<button type="button">${q[0]}</button>`).join("");
+$("q1").addEventListener("click",e=>{const i=[...$("q1").children].indexOf(e.target.closest("button"));if(i>=0){S.u=i;draw()}});
+$("q2").addEventListener("click",e=>{const i=[...$("q2").children].indexOf(e.target.closest("button"));if(i>=0){S.p=i;draw()}});
+$("lim").addEventListener("change",()=>{S.lim=$("lim").checked;draw()});
+$("cur").addEventListener("change",()=>{S.cur=$("cur").value;drawSum();draw()});
+function drawSum(){$("sum").innerHTML=["Claude","ChatGPT","Google"].map(prov=>`<div><h3>${prov}</h3>${PL.map((x,i)=>x[0]===prov&&x[2]>0?`<label class="row"><span>${x[1]} · ${money(x[2])}/mes</span><input type="checkbox" data-i="${i}"${S.have.includes(i)?" checked":""}></label>`:"").join("")}</div>`).join("")}
+$("sum").addEventListener("change",e=>{const i=+e.target.dataset.i;if(isNaN(i))return;S.have=e.target.checked?[...S.have,i]:S.have.filter(x=>x!==i);draw()});
+$("f").addEventListener("submit",e=>e.preventDefault());
+drawSum();draw();
+
+}
+</script>
+</body>
+</html>

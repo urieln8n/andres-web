@@ -10,6 +10,8 @@ const nextConfig = {
       { source: "/calculadoras", destination: "/calculadoras/index.html" },
       { source: "/calculadoras/coste-api", destination: "/calculadoras/coste-api/index.html" },
       { source: "/calculadoras/cuanto-cobrar", destination: "/calculadoras/cuanto-cobrar/index.html" },
+      { source: "/calculadoras/rentabilidad-agencia", destination: "/calculadoras/rentabilidad-agencia/index.html" },
+      { source: "/calculadoras/que-plan-ia", destination: "/calculadoras/que-plan-ia/index.html" },
     ];
   },
   async headers() {

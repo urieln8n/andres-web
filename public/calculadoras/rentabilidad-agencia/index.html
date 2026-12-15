@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://andresrendon.com/calculadoras/rentabilidad-agencia">
+<title>Calculadora de rentabilidad de una agencia de IA (2026) · Andrés AI Studio</title>
+<meta name="description" content="Calcula cuánto ganas con tu agencia de IA: clientes, cuotas, montajes, gastos de autónomo y herramientas, y cuántos clientes necesitas para vivir de ello.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eef6f1);--mute:light-dark(#555a63,#9db3a7);--g:#00a862;--g2:light-dark(#008a50,#2fd58b);--mist:light-dark(#eafaf2,#0d2117);--line:light-dark(#dfe6e2,#1d3a2b);--card:light-dark(#fff,#0b1c13)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.08;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.topnav{background:#0b0b10;color:#fff}
+.topnav .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:wrap}
+.topnav a{color:#fff;text-decoration:none;font-size:14px}
+.topnav .brand{font:700 16px "Space Grotesk",sans-serif}
+.topnav nav{display:flex;gap:16px;flex-wrap:wrap}
+.topnav nav a{opacity:.8;padding:8px 0}
+.hero{background:var(--g);color:#04140b;padding:34px 0 30px}
+.hero h1{font-size:clamp(30px,6vw,50px);max-width:20ch}
+.hero p{max-width:62ch;margin:12px 0 0;font-size:17px}
+.hero small{display:block;margin-top:10px;font-size:13px;opacity:.85}
+.tool{display:grid;gap:22px;padding:26px 0 10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,400px) minmax(0,1fr)}}
+.ctrl{background:var(--mist);border-radius:14px;padding:18px}
+.ctrl h2,.res h2{font-size:20px;margin-bottom:12px}
+.ctrl h3{font-size:16px;margin:20px 0 2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chips button{font:500 14px Inter,sans-serif;min-height:40px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label{display:block;font-size:14px;font-weight:500;margin:12px 0 5px}
+label span{font-weight:400;color:var(--mute)}
+input,select{width:100%;font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--g)}
+:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.big{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:600px){.big{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.card{background:var(--ink);color:var(--bg);border-radius:14px;padding:18px 20px}
+.card.alt{background:var(--g);color:#04140b}
+.card p{margin:0;font-size:14px;opacity:.85}
+.card b{display:block;font:700 clamp(30px,6vw,44px)/1.05 "Space Grotesk",sans-serif;margin:4px 0}
+.split{margin-top:18px}
+.split h2{font-size:20px;margin-bottom:10px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.line span:last-child{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.line.tot{border-bottom:2px solid var(--ink);font-weight:600}
+.bar{height:10px;border-radius:5px;background:var(--mist);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g)}
+.warn{color:light-dark(#9a5b00,#f0b45a);font-size:14px}
+.prose{max-width:760px;padding:30px 0 6px}
+.prose h2{font-size:clamp(24px,4vw,32px);margin:28px 0 10px}
+.prose p{max-width:68ch}
+.formula{background:var(--mist);border-radius:12px;padding:14px 16px;font-size:15px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer;min-height:32px}
+details p{margin:8px 0 0}
+</style>
+<div class="topnav"><div class="w"><a class="brand" href="/">Andrés AI Studio</a><nav><a href="/calculadoras">Calculadoras</a><a href="/calculadoras/coste-api">Coste de API</a><a href="/calculadoras/cuanto-cobrar">Cuánto cobrar</a><a href="/jefefinal">Jefe Final</a></nav></div></div>
+<header class="hero"><div class="w">
+<h1>¿Es rentable tu agencia de IA?</h1>
+<p>Calcula cuánto ganas al mes con tus clientes y cuántos necesitas para cubrir gastos y llegar al sueldo que quieres.</p>
+<small>Para agencias y freelancers de chatbots, agentes y automatizaciones con IA</small>
+</div></header>
+<main class="w">
+<section class="tool" aria-label="Calculadora">
+<form class="ctrl" id="f" autocomplete="off">
+<h2>Tu agencia</h2>
+<h3>Ingresos</h3>
+<div class="row2">
+<div><label for="cl">Clientes con cuota</label><input id="cl" type="number" min="0" step="1" inputmode="numeric"></div>
+<div><label for="cu">Cuota media <span>al mes</span></label><input id="cu" type="number" min="0" step="5" inputmode="decimal"></div>
+</div>
+<div class="row2">
+<div><label for="mo">Montajes nuevos <span>al mes</span></label><input id="mo" type="number" min="0" step="1" inputmode="numeric"></div>
+<div><label for="pm">Precio medio del montaje</label><input id="pm" type="number" min="0" step="50" inputmode="decimal"></div>
+</div>
+<h3>Gastos al mes</h3>
+<div class="row2">
+<div><label for="ia">IA y herramientas <span>por cliente</span></label><input id="ia" type="number" min="0" step="1" inputmode="decimal"></div>
+<div><label for="su">Tus suscripciones <span>(Claude, hosting…)</span></label><input id="su" type="number" min="0" step="5" inputmode="decimal"></div>
+</div>
+<div class="row2">
+<div><label for="au">Cuota de autónomo</label><input id="au" type="number" min="0" step="10" inputmode="decimal"></div>
+<div><label for="ot">Otros <span>(gestoría, anuncios…)</span></label><input id="ot" type="number" min="0" step="10" inputmode="decimal"></div>
+</div>
+<h3>Tu objetivo</h3>
+<div class="row2">
+<div><label for="ob">Sueldo que quieres <span>neto al mes</span></label><input id="ob" type="number" min="0" step="100" inputmode="decimal"></div>
+<div><label for="re">Reserva para impuestos <span>%</span></label><input id="re" type="number" min="0" max="60" step="1" inputmode="numeric"></div>
+</div>
+<label for="cur">Moneda</label>
+<select id="cur"><option value="EUR">Euro (EUR)</option><option value="USD">Dólar (USD)</option><option value="MXN">Peso mexicano (MXN)</option><option value="COP">Peso colombiano (COP)</option><option value="ARS">Peso argentino (ARS)</option><option value="CLP">Peso chileno (CLP)</option><option value="PEN">Sol peruano (PEN)</option></select>
+<p class="hint">Los valores que salen al abrir son un ejemplo. La cuota de autónomo y la reserva de impuestos dependen de tu caso: pregúntalo a tu gestor.</p>
+</form>
+<div class="res" aria-live="polite">
+<div class="big">
+<div class="card"><p>Te queda al mes, tras impuestos</p><b id="oNet"></b><p id="oNetSub"></p></div>
+<div class="card alt"><p>Clientes para llegar a tu objetivo</p><b id="oNeed"></b><p id="oNeedSub"></p></div>
+</div>
+<p class="warn" id="warn"></p>
+<div class="split"><h2>Camino hacia tu sueldo</h2><div class="bar" style="height:16px"><i id="prog"></i></div><p class="hint" id="progT"></p></div>
+<div class="split"><h2>Tu mes, en números</h2><div id="lines"></div></div>
+<!-- AdSense: bloque manual aquí (bajo el resultado). Sin anuncios automáticos. -->
+<div class="split"><h2>Qué pasa si sumas clientes</h2><div id="steps"></div></div>
+</div>
+</section>
+<section class="prose">
+<h2>Cómo se calcula</h2>
+<p class="formula">Ingresos = clientes × cuota + montajes × precio del montaje<br>Gastos = suscripciones + autónomo + otros + clientes × coste por cliente<br>Te queda = (ingresos − gastos) × (1 − reserva para impuestos)</p>
+<p>La clave de una agencia de IA es la <b>cuota mensual</b>: los montajes dan picos, pero las cuotas pagan los gastos fijos todos los meses. Por eso la calculadora cuenta cuántos clientes con cuota necesitas, sin contar con los montajes de los meses flojos.</p>
+<p id="ej"></p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cuántos clientes necesita una agencia de IA para vivir?</summary><p>Depende de tu cuota media y de tus gastos fijos. Con cuotas bajas necesitas muchos clientes y más soporte; subir la cuota media suele ser más fácil que duplicar clientes. Prueba en la calculadora qué pasa si subes la cuota un 20 %.</p></details>
+<details><summary>¿Qué cuota mensual cobrar?</summary><p>Calcúlala con tus horas de mantenimiento, el coste de la IA y tu margen en la <a href="/calculadoras/cuanto-cobrar">calculadora de cuánto cobrar a un cliente</a>.</p></details>
+<details><summary>¿Cuánto reservo para impuestos?</summary><p>Varía según el país, tus ingresos y tus gastos deducibles. En España, muchos autónomos apartan una parte de cada factura para el IRPF y el IVA trimestral. Pon aquí el porcentaje que te diga tu gestor.</p></details>
+<details><summary>¿Cuenta el coste de la IA por cliente?</summary><p>Sí: cada cliente con un agente consume API y herramientas. Normalmente es poco comparado con la cuota, pero súmalo. Lo calculas en la <a href="/calculadoras/coste-api">calculadora de coste de API</a>.</p></details>
+</section>
+</main>
+<style>
+.jf{background:#14141B;color:#fff;padding:34px 0;margin-top:30px}
+.jf h2{font:700 clamp(24px,4vw,34px)/1.1 "Space Grotesk",sans-serif;max-width:24ch}
+.jf p{color:#C7C7CC;max-width:60ch}
+.jf a.b{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;background:#C6F432;color:#16161D;font-weight:600;text-decoration:none;margin:6px 10px 0 0}
+.jf a.l{color:#C6F432}
+footer{background:var(--mist);padding:24px 0;font-size:14px;color:var(--mute)}
+footer a{color:var(--g2)}
+</style>
+<section class="jf"><div class="w">
+<h2>¿Montando tu app o tu agencia de IA y se te atasca?</h2>
+<p>Jefe Final detecta cuándo estás a punto de abandonar un proyecto hecho con Claude, ChatGPT o Gemini y te da la ayuda justa para terminarlo.</p>
+<a class="b" href="/jefefinal">Analizar mi proyecto en Jefe Final</a> <a class="l" href="/calculadoras/cuanto-cobrar">O calcula la cuota de cada cliente →</a>
+</div></section>
+<footer><div class="w"><p>Valores de ejemplo orientativos: ajústalos a tu caso. Información orientativa, no asesoramiento fiscal.</p><p><a href="/aviso-legal">Aviso legal</a> · <a href="/politica-privacidad">Privacidad</a> · <a href="/politica-cookies">Cookies</a> · Hecho por <a href="/">Andrés AI Studio</a></p></div></footer>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+const K=["cl","cu","mo","pm","ia","su","au","ot","ob","re"];
+let S={cl:6,cu:150,mo:1,pm:900,ia:15,su:120,au:300,ot:80,ob:1800,re:25,cur:"EUR"};
+try{const o=JSON.parse(localStorage.getItem("rentaia")||"null");if(o)S={...S,...o}}catch(e){}
+const save=()=>{try{localStorage.setItem("rentaia",JSON.stringify(S))}catch(e){}};
+const money=v=>{try{return new Intl.NumberFormat("es-ES",{style:"currency",currency:S.cur,maximumFractionDigits:0}).format(v)}catch(e){return Math.round(v)+" "+S.cur}};
+const calc=cl=>{const ing=cl*S.cu+S.mo*S.pm,gas=S.su+S.au+S.ot+cl*S.ia,ben=ing-gas,net=ben>0?ben*(1-S.re/100):ben;return{ing,gas,ben,net}};
+function need(target,withMont){const per=S.cu-S.ia;if(per<=0)return null;const fijos=S.su+S.au+S.ot-(withMont?S.mo*S.pm:0);const ben=target/(1-Math.min(S.re,99)/100)+fijos;return Math.max(0,Math.ceil(ben/per))}
+function draw(){
+const r=calc(S.cl),n=need(S.ob,false),be=need(0,false);
+$("oNet").textContent=money(r.net);
+$("oNetSub").textContent=r.ben>0?`Beneficio antes de impuestos: ${money(r.ben)}`:"Ahora mismo pierdes dinero cada mes";
+$("warn").textContent=S.cu<=S.ia?"Tu cuota no cubre lo que te cuesta cada cliente: cada cliente nuevo te hace perder dinero.":"";
+$("oNeed").textContent=n==null?"—":n+" clientes";
+$("oNeedSub").textContent=n==null?"Sube la cuota por encima del coste por cliente":`Solo con cuotas, sin contar montajes · para cubrir gastos: ${be}`;
+const pct=S.ob>0?Math.max(0,Math.min(100,r.net/S.ob*100)):0;
+$("prog").style.width=pct.toFixed(1)+"%";
+$("progT").textContent=S.ob>0?`Llevas el ${Math.round(pct)} % de tu objetivo de ${money(S.ob)} al mes${n!=null&&n>S.cl?`: te faltan ${n-S.cl} clientes con cuota (si los montajes de este mes no se repiten)`:"."}`:"";
+const L=[["Ingresos por cuotas",S.cl*S.cu],["Ingresos por montajes",S.mo*S.pm],["IA y herramientas de clientes",-S.cl*S.ia],["Tus suscripciones",-S.su],["Cuota de autónomo",-S.au],["Otros gastos",-S.ot],["Beneficio antes de impuestos",r.ben],["Reserva para impuestos",r.ben>0?-r.ben*S.re/100:0],["Te queda",r.net]];
+$("lines").innerHTML=L.map((x,i)=>`<div class="line${i===6||i===8?" tot":""}"><span>${x[0]}</span><span>${money(x[1])}</span></div>`).join("");
+const top=Math.max(S.cl+10,(n||0)+2),pts=[...new Set([S.cl,Math.ceil(top*.25),Math.ceil(top*.5),Math.ceil(top*.75),top].map(x=>Math.max(1,x)))].sort((a,b)=>a-b);
+const mx=Math.max(...pts.map(c=>calc(c).net),1);
+$("steps").innerHTML=pts.map(c=>{const v=calc(c).net;return `<div style="margin:10px 0"><div class="line" style="border:0;padding:0"><span>${c} clientes${c===S.cl?" (ahora)":""}</span><span>${money(v)}/mes</span></div><div class="bar"><i style="width:${Math.max(1,v/mx*100).toFixed(1)}%;${v<0?"background:#c8371e;":""}"></i></div></div>`}).join("")+'<p class="hint">Con los mismos montajes al mes y tras la reserva de impuestos.</p>';
+$("ej").textContent=`Ejemplo con los valores de arriba: ${S.cl} clientes a ${money(S.cu)} y ${S.mo} montaje(s) de ${money(S.pm)} suman ${money(r.ing)} al mes. Con ${money(r.gas)} de gastos, te quedan ${money(r.net)} tras apartar un ${S.re} % para impuestos.`;
+}
+function sync(){for(const k of K)$(k).value=S[k];$("cur").value=S.cur;draw();save()}
+for(const k of K)$(k).addEventListener("input",()=>{S[k]=Math.max(0,+$(k).value||0);draw();save()});
+$("cur").addEventListener("change",()=>{S.cur=$("cur").value;sync()});
+$("f").addEventListener("submit",e=>e.preventDefault());
+sync();
+
+}
+</script>
+</body>
+</html>
