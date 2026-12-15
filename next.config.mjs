@@ -12,6 +12,8 @@ const nextConfig = {
       { source: "/calculadoras/cuanto-cobrar", destination: "/calculadoras/cuanto-cobrar/index.html" },
       { source: "/calculadoras/rentabilidad-agencia", destination: "/calculadoras/rentabilidad-agencia/index.html" },
       { source: "/calculadoras/que-plan-ia", destination: "/calculadoras/que-plan-ia/index.html" },
+      { source: "/calculadoras/precio-api", destination: "/calculadoras/precio-api/index.html" },
+      { source: "/calculadoras/precio-api/:modelo", destination: "/calculadoras/precio-api/:modelo/index.html" },
     ];
   },
   async headers() {

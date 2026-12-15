@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://andresrendon.com/calculadoras/precio-api">
+<title>Precios de las API de IA (diciembre 2026): Claude, GPT, Gemini, DeepSeek, Grok y Mistral</title>
+<meta name="description" content="Tabla de precios de las API de IA en diciembre 2026: coste por millón de tokens de Claude, GPT, Gemini, DeepSeek, Grok y Mistral, y cuánto cuesta un chatbot con cada uno.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eef6f1);--mute:light-dark(#555a63,#9db3a7);--g:#00a862;--g2:light-dark(#008a50,#2fd58b);--mist:light-dark(#eafaf2,#0d2117);--line:light-dark(#dfe6e2,#1d3a2b);--card:light-dark(#fff,#0b1c13)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.08;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.topnav{background:#0b0b10;color:#fff}
+.topnav .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:wrap}
+.topnav a{color:#fff;text-decoration:none;font-size:14px}
+.topnav .brand{font:700 16px "Space Grotesk",sans-serif}
+.topnav nav{display:flex;gap:16px;flex-wrap:wrap}
+.topnav nav a{opacity:.8;padding:8px 0}
+.hero{background:var(--g);color:#04140b;padding:34px 0 30px}
+.hero h1{font-size:clamp(30px,6vw,50px);max-width:20ch}
+.hero p{max-width:62ch;margin:12px 0 0;font-size:17px}
+.hero small{display:block;margin-top:10px;font-size:13px;opacity:.85}
+.tool{display:grid;gap:22px;padding:26px 0 10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,400px) minmax(0,1fr)}}
+.ctrl{background:var(--mist);border-radius:14px;padding:18px}
+.ctrl h2,.res h2{font-size:20px;margin-bottom:12px}
+.ctrl h3{font-size:16px;margin:20px 0 2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chips button{font:500 14px Inter,sans-serif;min-height:40px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label{display:block;font-size:14px;font-weight:500;margin:12px 0 5px}
+label span{font-weight:400;color:var(--mute)}
+input,select{width:100%;font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--g)}
+:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.big{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:600px){.big{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.card{background:var(--ink);color:var(--bg);border-radius:14px;padding:18px 20px}
+.card.alt{background:var(--g);color:#04140b}
+.card p{margin:0;font-size:14px;opacity:.85}
+.card b{display:block;font:700 clamp(30px,6vw,44px)/1.05 "Space Grotesk",sans-serif;margin:4px 0}
+.split{margin-top:18px}
+.split h2{font-size:20px;margin-bottom:10px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.line span:last-child{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.line.tot{border-bottom:2px solid var(--ink);font-weight:600}
+.bar{height:10px;border-radius:5px;background:var(--mist);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g)}
+.warn{color:light-dark(#9a5b00,#f0b45a);font-size:14px}
+.prose{max-width:760px;padding:30px 0 6px}
+.prose h2{font-size:clamp(24px,4vw,32px);margin:28px 0 10px}
+.prose p{max-width:68ch}
+.formula{background:var(--mist);border-radius:12px;padding:14px 16px;font-size:15px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer;min-height:32px}
+details p{margin:8px 0 0}
+</style>
+<div class="topnav"><div class="w"><a class="brand" href="/">Andrés AI Studio</a><nav><a href="/calculadoras">Calculadoras</a><a href="/calculadoras/coste-api">Coste de API</a><a href="/calculadoras/cuanto-cobrar">Cuánto cobrar</a><a href="/jefefinal">Jefe Final</a></nav></div></div>
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px;margin:22px 0}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:13px;color:var(--mute)}
+td a{color:var(--ink);font-weight:600}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<header class="hero"><div class="w">
+<h1>Precios de las API de IA (diciembre 2026)</h1>
+<p>Lo que cuesta por millón de tokens cada modelo de Claude, GPT, Gemini, DeepSeek, Grok y Mistral, ordenados del más barato al más caro para un chatbot web.</p>
+<small>Precios oficiales en dólares · revisados el 15 de diciembre de 2026</small>
+</div></header>
+<main class="w">
+<div class="scroll"><table><thead><tr><th>Modelo</th><th>Proveedor</th><th class="n">Entrada / millón</th><th class="n">Salida / millón</th><th class="n">Chatbot web al mes</th></tr></thead><tbody><tr><td><a href='/calculadoras/precio-api/claude-haiku-5-5'>Claude Haiku 5.5</a></td><td>Anthropic</td><td class='n'>0,10 $</td><td class='n'>0,50 $</td><td class='n'>0,72 $</td></tr><tr><td><a href='/calculadoras/precio-api/gpt-6-luna'>GPT-6 Luna</a></td><td>OpenAI</td><td class='n'>0,10 $</td><td class='n'>0,50 $</td><td class='n'>0,72 $</td></tr><tr><td><a href='/calculadoras/precio-api/mistral-small-4'>Mistral Small 4</a></td><td>Mistral</td><td class='n'>0,15 $</td><td class='n'>0,60 $</td><td class='n'>1,57 $</td></tr><tr><td><a href='/calculadoras/precio-api/deepseek-flash'>DeepSeek Flash</a></td><td>DeepSeek</td><td class='n'>0,30 $</td><td class='n'>1,20 $</td><td class='n'>1,83 $</td></tr><tr><td><a href='/calculadoras/precio-api/gemini-3-1-flash-lite'>Gemini 3.1 Flash-Lite</a></td><td>Google</td><td class='n'>0,25 $</td><td class='n'>1,50 $</td><td class='n'>1,99 $</td></tr><tr><td><a href='/calculadoras/precio-api/gemini-3-8-flash'>Gemini 3.8 Flash</a></td><td>Google</td><td class='n'>0,75 $</td><td class='n'>3,75 $</td><td class='n'>5,40 $</td></tr><tr><td><a href='/calculadoras/precio-api/grok-4-3'>Grok 4.3</a></td><td>xAI</td><td class='n'>1,25 $</td><td class='n'>2,50 $</td><td class='n'>6,52 $</td></tr><tr><td><a href='/calculadoras/precio-api/gpt-6-1-terra'>GPT-6.1 Terra</a></td><td>OpenAI</td><td class='n'>1 $</td><td class='n'>5 $</td><td class='n'>6,97 $</td></tr><tr><td><a href='/calculadoras/precio-api/gemini-4-hydrogen'>Gemini 4 Hydrogen</a></td><td>Google</td><td class='n'>1,50 $</td><td class='n'>7,50 $</td><td class='n'>10,46 $</td></tr><tr><td><a href='/calculadoras/precio-api/grok-4-7'>Grok 4.7</a></td><td>xAI</td><td class='n'>2 $</td><td class='n'>6 $</td><td class='n'>12,75 $</td></tr><tr><td><a href='/calculadoras/precio-api/deepseek-v4-pro'>DeepSeek V4 Pro</a></td><td>DeepSeek</td><td class='n'>1,32 $</td><td class='n'>3,96 $</td><td class='n'>12,87 $</td></tr><tr><td><a href='/calculadoras/precio-api/claude-sonnet-5-5'>Claude Sonnet 5.5</a></td><td>Anthropic</td><td class='n'>2 $</td><td class='n'>10 $</td><td class='n'>13,95 $</td></tr><tr><td><a href='/calculadoras/precio-api/gpt-6-2-sol'>GPT-6.2 Sol</a></td><td>OpenAI</td><td class='n'>2 $</td><td class='n'>10 $</td><td class='n'>13,95 $</td></tr><tr><td><a href='/calculadoras/precio-api/mistral-medium-3-5'>Mistral Medium 3.5</a></td><td>Mistral</td><td class='n'>1,50 $</td><td class='n'>7,50 $</td><td class='n'>16,88 $</td></tr><tr><td><a href='/calculadoras/precio-api/gemini-4-neon'>Gemini 4 Neon</a></td><td>Google</td><td class='n'>3 $</td><td class='n'>15 $</td><td class='n'>20,93 $</td></tr><tr><td><a href='/calculadoras/precio-api/claude-opus-5-5'>Claude Opus 5.5</a></td><td>Anthropic</td><td class='n'>4 $</td><td class='n'>20 $</td><td class='n'>27,90 $</td></tr><tr><td><a href='/calculadoras/precio-api/gemini-4-carbon'>Gemini 4 Carbon</a></td><td>Google</td><td class='n'>4 $</td><td class='n'>20 $</td><td class='n'>27,90 $</td></tr><tr><td><a href='/calculadoras/precio-api/claude-fable-5-2'>Claude Fable 5.2</a></td><td>Anthropic</td><td class='n'>8 $</td><td class='n'>40 $</td><td class='n'>54,90 $</td></tr><tr><td><a href='/calculadoras/precio-api/gpt-6-3-astra'>GPT-6.3 Astra</a></td><td>OpenAI</td><td class='n'>8 $</td><td class='n'>40 $</td><td class='n'>55,80 $</td></tr></tbody></table></div>
+<p class="hint">Chatbot web de ejemplo: 3.000 mensajes al mes, 2.500 tokens de entrada y 250 de salida por mensaje, 60 % de la entrada en caché. Pulsa un modelo para ver su página con calculadora.</p>
+<!-- AdSense: bloque manual aquí. Sin anuncios automáticos. -->
+</main>
+<style>
+.jf{background:#14141B;color:#fff;padding:34px 0;margin-top:30px}
+.jf h2{font:700 clamp(24px,4vw,34px)/1.1 "Space Grotesk",sans-serif;max-width:24ch}
+.jf p{color:#C7C7CC;max-width:60ch}
+.jf a.b{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;background:#C6F432;color:#16161D;font-weight:600;text-decoration:none;margin:6px 10px 0 0}
+.jf a.l{color:#C6F432}
+footer{background:var(--mist);padding:24px 0;font-size:14px;color:var(--mute)}
+footer a{color:var(--g2)}
+</style>
+<section class="jf"><div class="w">
+<h2>¿Montando tu app o tu agencia de IA y se te atasca?</h2>
+<p>Jefe Final detecta cuándo estás a punto de abandonar un proyecto hecho con Claude, ChatGPT o Gemini y te da la ayuda justa para terminarlo.</p>
+<a class="b" href="/jefefinal">Analizar mi proyecto en Jefe Final</a> <a class="l" href="/calculadoras/coste-api">Calcular mi coste →</a>
+</div></section>
+<footer><div class="w"><p>Precios en dólares de las páginas de precios de cada proveedor y de guías que las citan, revisados el 15 de diciembre de 2026.</p><p><a href="/aviso-legal">Aviso legal</a> · <a href="/politica-privacidad">Privacidad</a> · <a href="/politica-cookies">Cookies</a> · Hecho por <a href="/">Andrés AI Studio</a></p></div></footer>
+<script>
+{
+
+}
+</script>
+</body>
+</html>

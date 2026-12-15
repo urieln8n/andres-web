@@ -1,0 +1,27 @@
+{
+  "revisado": "2026-12-15",
+  "moneda": "USD",
+  "unidad": "por millón de tokens",
+  "nota": "Precios estándar (no batch). cache = precio de entrada leída de caché. batch = true si el proveedor ofrece -50% en lote. largo = tarifa cuando el prompt supera 'umbral' tokens.",
+  "modelos": [
+    {"id":"claude-fable-5-2","proveedor":"Anthropic","nombre":"Claude Fable 5.2","entrada":8,"salida":40,"cache":0.2,"batch":true,"gama":"tope","fuente":"https://platform.claude.com/docs/en/about-claude/pricing"},
+    {"id":"claude-opus-5-5","proveedor":"Anthropic","nombre":"Claude Opus 5.5","entrada":4,"salida":20,"cache":0.2,"batch":true,"gama":"alta","fuente":"https://platform.claude.com/docs/en/about-claude/pricing"},
+    {"id":"claude-sonnet-5-5","proveedor":"Anthropic","nombre":"Claude Sonnet 5.5","entrada":2,"salida":10,"cache":0.1,"batch":true,"gama":"media","fuente":"https://platform.claude.com/docs/en/about-claude/pricing"},
+    {"id":"claude-haiku-5-5","proveedor":"Anthropic","nombre":"Claude Haiku 5.5","entrada":0.1,"salida":0.5,"cache":0.01,"batch":true,"gama":"economica","largo":{"umbral":100000,"entrada":0.5,"salida":2.5,"cache":0.05},"fuente":"https://platform.claude.com/docs/en/about-claude/pricing"},
+    {"id":"gpt-6-3-astra","proveedor":"OpenAI","nombre":"GPT-6.3 Astra","entrada":8,"salida":40,"cache":0.4,"batch":true,"gama":"tope","fuente":"https://aiganak.com/llm-api-pricing/openai/"},
+    {"id":"gpt-6-2-sol","proveedor":"OpenAI","nombre":"GPT-6.2 Sol","entrada":2,"salida":10,"cache":0.1,"batch":true,"gama":"media","fuente":"https://aiganak.com/llm-api-pricing/openai/"},
+    {"id":"gpt-6-1-terra","proveedor":"OpenAI","nombre":"GPT-6.1 Terra","entrada":1,"salida":5,"cache":0.05,"batch":true,"gama":"media","fuente":"https://aiganak.com/llm-api-pricing/openai/"},
+    {"id":"gpt-6-luna","proveedor":"OpenAI","nombre":"GPT-6 Luna","entrada":0.1,"salida":0.5,"cache":0.01,"batch":true,"gama":"economica","fuente":"https://aiganak.com/llm-api-pricing/openai/"},
+    {"id":"gemini-4-carbon","proveedor":"Google","nombre":"Gemini 4 Carbon","entrada":4,"salida":20,"cache":0.2,"batch":true,"gama":"alta","fuente":"https://hourtick.com/ai-work-costs/gemini-api-pricing"},
+    {"id":"gemini-4-neon","proveedor":"Google","nombre":"Gemini 4 Neon","entrada":3,"salida":15,"cache":0.15,"batch":true,"gama":"alta","fuente":"https://hourtick.com/ai-work-costs/gemini-api-pricing"},
+    {"id":"gemini-4-hydrogen","proveedor":"Google","nombre":"Gemini 4 Hydrogen","entrada":1.5,"salida":7.5,"cache":0.075,"batch":true,"gama":"media","fuente":"https://hourtick.com/ai-work-costs/gemini-api-pricing"},
+    {"id":"gemini-3-8-flash","proveedor":"Google","nombre":"Gemini 3.8 Flash","entrada":0.75,"salida":3.75,"cache":0.075,"batch":true,"gama":"economica","aviso":"Sube a 1,50 / 7,50 $ el 1 de enero de 2027","fuente":"https://hourtick.com/ai-work-costs/gemini-api-pricing"},
+    {"id":"gemini-3-1-flash-lite","proveedor":"Google","nombre":"Gemini 3.1 Flash-Lite","entrada":0.25,"salida":1.5,"cache":0.025,"batch":true,"gama":"economica","fuente":"https://hourtick.com/ai-work-costs/gemini-api-pricing"},
+    {"id":"deepseek-v4-pro","proveedor":"DeepSeek","nombre":"DeepSeek V4 Pro","entrada":1.32,"salida":3.96,"cache":null,"batch":false,"gama":"media","aviso":"Tarifa en hora punta; fuera de punta cuesta la mitad","fuente":"https://www.sentra.app/articles/deepseek-api-pricing"},
+    {"id":"deepseek-flash","proveedor":"DeepSeek","nombre":"DeepSeek Flash","entrada":0.3,"salida":1.2,"cache":0.006,"batch":false,"gama":"economica","aviso":"Tarifa en hora punta; fuera de punta cuesta la mitad","fuente":"https://www.sentra.app/articles/deepseek-api-pricing"},
+    {"id":"grok-4-7","proveedor":"xAI","nombre":"Grok 4.7","entrada":2,"salida":6,"cache":0.5,"batch":false,"gama":"alta","largo":{"umbral":200000,"entrada":4,"salida":12,"cache":1},"fuente":"https://justinmckelvey.com/blog/grok-api-pricing"},
+    {"id":"grok-4-3","proveedor":"xAI","nombre":"Grok 4.3","entrada":1.25,"salida":2.5,"cache":0.2,"batch":false,"gama":"media","largo":{"umbral":200000,"entrada":2.5,"salida":5,"cache":0.4},"fuente":"https://www.g2.com/articles/xai-grok-api-cost"},
+    {"id":"mistral-medium-3-5","proveedor":"Mistral","nombre":"Mistral Medium 3.5","entrada":1.5,"salida":7.5,"cache":null,"batch":false,"gama":"media","fuente":"https://mistral.ai/pricing"},
+    {"id":"mistral-small-4","proveedor":"Mistral","nombre":"Mistral Small 4","entrada":0.15,"salida":0.6,"cache":null,"batch":false,"gama":"economica","fuente":"https://omr.com/de/reviews/product/mistral-ai/pricing"}
+  ]
+}

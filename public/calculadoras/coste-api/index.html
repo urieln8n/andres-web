@@ -246,7 +246,7 @@ $("cur").addEventListener("change",()=>{S.cur=$("cur").value;sync()});
 $("fx").addEventListener("input",()=>{const v=+$("fx").value;S.fx[S.cur]=v>0?v:0;$("fxHint").textContent=v>0?"Tipo de cambio que has puesto tú.":"Escribe el tipo de cambio de hoy; mientras tanto ves los precios en dólares.";draw();save()});
 $("f").addEventListener("submit",e=>e.preventDefault());
 const pf=new Intl.NumberFormat("es-ES",{style:"currency",currency:"USD",minimumFractionDigits:0,maximumFractionDigits:3});const f=v=>v==null?"—":pf.format(v);
-$("tbl").innerHTML=M.map(m=>`<tr><td>${esc(m.n)}</td><td>${esc(m.p)}</td><td class="n">${f(m.e)}</td><td class="n">${f(m.c)}</td><td class="n">${f(m.s)}</td></tr>`).join("");
+$("tbl").innerHTML=M.map(m=>`<tr><td><a href="/calculadoras/precio-api/${m.n.toLowerCase().replace(/[ .]/g,"-")}" style="color:var(--ink);font-weight:600">${esc(m.n)}</a></td><td>${esc(m.p)}</td><td class="n">${f(m.e)}</td><td class="n">${f(m.c)}</td><td class="n">${f(m.s)}</td></tr>`).join("");
 sync();
 }
 </script>
