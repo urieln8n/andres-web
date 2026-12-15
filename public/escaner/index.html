@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La ITV de tu web: seguridad, cookies y velocidad gratis | Andrés AI Studio</title>
+<meta name="description" content="Pasa gratis la ITV de tu web en 30 segundos: seguridad, cookies (RGPD y LSSI) y velocidad en móvil. Sin registrarte y sin tocar tu web.">
+<link rel="canonical" href="https://andresrendon.com/escaner">
+<meta property="og:title" content="La ITV de tu web, gratis">
+<meta property="og:description" content="Seguridad, cookies y velocidad en 30 segundos. Sin registro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{
+ --bg:#F3F5F8; --paper:#FFFFFF; --ink:#141820; --mute:#5A6272; --rule:#D5DAE2;
+ --ok:#1D8A4B; --leve:#C77E00; --grave:#C42B2B; --azul:#1F4E9C;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{margin:0;font-family:"Barlow Condensed",Barlow,sans-serif;line-height:.98;letter-spacing:-.005em}
+p{margin:0}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:4px}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:64px;font-size:15px}
+.top a{text-decoration:none;font-weight:600}
+.top b{font-weight:700}
+
+/* portada */
+.hero{padding:30px 0 34px;display:grid;gap:28px}
+@media(min-width:900px){.hero{grid-template-columns:1.15fr .85fr;align-items:end;padding:56px 0 48px}}
+.hero h1{font-size:clamp(58px,11vw,128px);font-weight:800}
+.hero h1 span{display:block;color:var(--azul)}
+.hero .lead{font-size:clamp(18px,2.2vw,21px);color:var(--mute);max-width:42ch;margin-top:18px}
+.placa{border:2px solid var(--ink);border-radius:10px;background:var(--paper);padding:20px}
+.placa ul{list-style:none;margin:0;padding:0}
+.placa li{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--rule)}
+.placa li:last-child{border-bottom:0}
+.placa li strong{font-family:"Barlow Condensed";font-size:22px;min-width:118px}
+.placa li span{color:var(--mute);font-size:15px}
+
+/* formulario */
+.pide{background:var(--ink);color:#fff;border-radius:14px;padding:22px}
+@media(min-width:700px){.pide{padding:30px}}
+.pide label{display:block;font-weight:600;font-size:16px;margin-bottom:10px}
+.fila{display:flex;gap:10px;flex-wrap:wrap}
+.fila input{flex:1 1 260px;min-height:56px;border-radius:10px;border:2px solid #3A4150;background:#0C0F14;color:#fff;font:500 19px Barlow,sans-serif;padding:0 16px}
+.fila input::placeholder{color:#7D8596}
+.fila button{flex:0 0 auto;min-height:56px;padding:0 26px;border-radius:10px;border:0;background:#FFD23F;color:var(--ink);font:700 20px "Barlow Condensed",sans-serif;cursor:pointer}
+.fila button:disabled{opacity:.6;cursor:progress}
+.pide small{display:block;color:#9AA2B2;margin-top:12px;font-size:14px}
+.err{color:#FF8A80;margin-top:12px;font-weight:600}
+
+/* hoja de inspección */
+.hoja{margin-top:34px;background:var(--paper);border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.cab{display:grid;gap:14px;padding:22px;border-bottom:2px solid var(--ink)}
+@media(min-width:760px){.cab{grid-template-columns:1fr auto;align-items:center;padding:26px 30px}}
+.cab .dom{font-family:"Barlow Condensed";font-size:clamp(30px,5vw,44px);font-weight:800;word-break:break-all}
+.cab .meta{color:var(--mute);font-size:15px;margin-top:4px}
+.sello{justify-self:start;border:4px solid currentColor;border-radius:8px;padding:8px 16px;transform:rotate(-3deg);font-family:"Barlow Condensed";font-weight:800;font-size:26px;letter-spacing:.04em;text-align:center;line-height:1.05}
+.sello small{display:block;font-size:15px;letter-spacing:0;font-weight:700;opacity:.9}
+.sello.ok{color:var(--ok)}.sello.leve{color:var(--leve)}.sello.grave{color:var(--grave)}
+.bloque{padding:20px 22px;border-bottom:1px solid var(--rule)}
+@media(min-width:760px){.bloque{padding:24px 30px}}
+.bloque:last-child{border-bottom:0}
+.bloque h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:30px}
+.bloque h2 output{font-size:24px;color:var(--mute);font-variant-numeric:tabular-nums}
+.linea{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 0;border-top:1px solid var(--rule)}
+.linea:first-of-type{margin-top:12px}
+@media(min-width:760px){.linea{grid-template-columns:150px minmax(0,1fr)}}
+.est{font-weight:700;font-size:14px;display:flex;align-items:center;gap:7px}
+.est::before{content:"";width:11px;height:11px;border-radius:50%;background:currentColor}
+.est.bien{color:var(--ok)}.est.mejorable{color:var(--leve)}.est.mal{color:var(--grave)}
+.linea b{font-weight:600}
+.linea p{color:var(--mute);font-size:16px}
+.cierre{padding:24px 22px;background:#F7F9FB;border-top:2px solid var(--ink);display:grid;gap:16px}
+@media(min-width:760px){.cierre{grid-template-columns:1fr auto;align-items:center;padding:28px 30px}}
+.cierre h3{font-size:30px}
+.cierre p{color:var(--mute);margin-top:6px;max-width:56ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:10px;text-decoration:none;font:700 19px "Barlow Condensed",sans-serif;background:var(--ok);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.wa{width:20px;height:20px}
+.nota-legal{font-size:14px;color:var(--mute);margin-top:14px}
+
+/* qué miramos */
+section{padding:70px 0 0}
+.sh{max-width:60ch;margin-bottom:24px}
+.sh h2{font-size:clamp(36px,6vw,58px)}
+.sh p{color:var(--mute);margin-top:12px;font-size:18px}
+.tres{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.tres{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tres div{border-top:4px solid var(--ink);padding-top:14px}
+.tres h3{font-size:28px;margin-bottom:8px}
+.tres p{color:var(--mute)}
+details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;font-weight:600;font-size:19px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font:700 28px "Barlow Condensed"}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);padding-bottom:18px;max-width:64ch}
+footer{margin-top:80px;border-top:2px solid var(--ink);padding:24px 0 40px;color:var(--mute);font-size:15px}
+footer .w{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.cargando{display:flex;gap:12px;align-items:center;margin-top:16px;color:#C8CEDA}
+.barra{flex:1;height:6px;border-radius:3px;background:#2A303C;overflow:hidden}
+.barra i{display:block;height:100%;width:30%;background:#FFD23F;animation:ir 1.4s ease-in-out infinite}
+.cargando[hidden],.err[hidden]{display:none}
+@keyframes ir{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+@media (prefers-reduced-motion:reduce){.barra i{animation:none;width:100%}}
+</style>
+</head>
+<body>
+<div class="w top"><a href="https://andresrendon.com"><b>Andrés AI Studio</b></a><a href="#como">Qué revisamos</a></div>
+
+<main class="w">
+ <header class="hero">
+  <div>
+   <h1>La ITV<span>de tu web.</span></h1>
+   <p class="lead">En 30 segundos sabrás si tu web es segura, si cumple con las cookies y si carga rápido en el móvil. Gratis, sin registrarte y sin tocar nada de tu web.</p>
+  </div>
+  <div class="placa" aria-label="Qué revisamos">
+   <ul>
+    <li><strong>Seguridad</strong><span>Candado, cabeceras, versiones a la vista y enlaces de spam.</span></li>
+    <li><strong>Cookies</strong><span>Rastreadores sin permiso, aviso de cookies y textos legales.</span></li>
+    <li><strong>Velocidad</strong><span>Nota de Google en móvil, tiempo de respuesta y peso.</span></li>
+   </ul>
+  </div>
+ </header>
+
+ <form class="pide" id="f" novalidate>
+  <label for="web">Dirección de la web</label>
+  <div class="fila">
+   <input id="web" name="web" type="text" inputmode="url" autocomplete="url" placeholder="tunegocio.com" required>
+   <button id="go" type="submit">Pasar la ITV</button>
+  </div>
+  <div class="cargando" id="cargando" hidden><div class="barra"><i></i></div><span id="paso">Revisando seguridad…</span></div>
+  <p class="err" id="err" role="alert" hidden></p>
+  <small>Solo hacemos una visita normal a la portada, como cualquier persona. No guardamos la dirección ni tus datos.</small>
+ </form>
+
+ <div id="res" aria-live="polite"></div>
+
+ <section id="como">
+  <div class="sh"><h2>Qué revisamos y qué no</h2><p>Miramos lo que cualquiera puede ver desde fuera. Lo que necesita acceso al servidor lo revisamos solo con tu permiso.</p></div>
+  <div class="tres">
+   <div><h3>Seguridad</h3><p>Si la web tiene candado, si le faltan las cabeceras básicas de protección, si enseña versiones antiguas de WordPress o jQuery y si esconde enlaces a casinos o apuestas, algo típico de las webs hackeadas.</p></div>
+   <div><h3>Cookies y privacidad</h3><p>Si instala cookies o rastreadores (Analytics, píxel de Meta…) antes de que el visitante acepte, si tiene gestor de cookies y si enlaza el aviso legal y la política de privacidad.</p></div>
+   <div><h3>Velocidad y móvil</h3><p>La nota de rendimiento de Google en móvil, lo que tarda el servidor en responder, el peso de la página y si está preparada para pantallas de móvil.</p></div>
+  </div>
+ </section>
+
+ <section>
+  <div class="sh"><h2>Preguntas</h2></div>
+  <details><summary>¿Es de verdad gratis?</summary><p>Sí. Ves el resultado completo en pantalla. Si quieres que te arreglemos lo que sale mal, te damos presupuesto cerrado por WhatsApp.</p></details>
+  <details><summary>¿Puede romper algo de mi web?</summary><p>No. Es una visita normal a la portada, igual que la de un cliente. No probamos contraseñas ni atacamos nada.</p></details>
+  <details><summary>¿Una mala nota significa que me van a multar?</summary><p>No necesariamente. Es una revisión automática desde fuera y tiene límites: algunas cosas hay que confirmarlas con el navegador o con acceso a la web. Te dice por dónde empezar a mirar.</p></details>
+  <details><summary>Me sale «enlaces sospechosos». ¿Qué hago?</summary><p>No borres nada a ciegas. Lo primero es guardar una copia y localizar de dónde sale el código. Escríbenos y lo revisamos contigo.</p></details>
+ </section>
+</main>
+
+<footer><div class="w"><span>Andrés AI Studio · L'Hospitalet de Llobregat</span><span><a href="https://andresrendon.com/aviso-legal">Aviso legal</a> · <a href="https://andresrendon.com/politica-privacidad">Privacidad</a></span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ESTADO={bien:"Correcto",mejorable:"Defecto leve",mal:"Defecto grave"};
+const WA="https://wa.me/34645466308?text=";
+const pasos=["Revisando seguridad…","Buscando cookies y rastreadores…","Midiendo la velocidad en móvil…","Preparando tu hoja de ITV…"];
+let reloj;
+$("f").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const web=$("web").value.trim();
+ $("err").hidden=true;
+ if(web.length<4){$("err").textContent="Escribe la dirección de la web, por ejemplo tunegocio.com";$("err").hidden=false;return}
+ $("go").disabled=true;$("cargando").hidden=false;let i=0;$("paso").textContent=pasos[0];
+ reloj=setInterval(()=>{i=Math.min(i+1,pasos.length-1);$("paso").textContent=pasos[i]},6000);
+ try{
+  const r=await fetch("/api/escaner",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({web})});
+  const d=await r.json().catch(()=>({error:"No se pudo leer la respuesta."}));
+  if(!r.ok||d.error) throw new Error(d.error||"No se pudo analizar la web.");
+  pintar(d);
+ }catch(err){$("err").textContent=err.message;$("err").hidden=false}
+ finally{clearInterval(reloj);$("go").disabled=false;$("cargando").hidden=true}
+});
+function pintar(d){
+ const graves=d.bloques.flatMap(b=>b.comprobaciones).filter(c=>c.estado==="mal").length;
+ const leves=d.bloques.flatMap(b=>b.comprobaciones).filter(c=>c.estado==="mejorable").length;
+ const [cls,txt,sub]=graves?["grave","DESFAVORABLE",`${graves} defecto${graves>1?"s":""} grave${graves>1?"s":""}`]:leves?["leve","FAVORABLE",`con ${leves} defecto${leves>1?"s":""} leve${leves>1?"s":""}`]:["ok","FAVORABLE","sin defectos"];
+ const fecha=new Date(d.fecha).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"});
+ const msg=`Hola Andrés, he pasado la ITV de ${d.dominio} y ha salido ${txt.toLowerCase()} (${d.nota}/100, ${graves} graves y ${leves} leves). ¿Me ayudas a arreglarlo?`;
+ $("res").innerHTML=`<article class="hoja">
+  <div class="cab"><div><div class="dom">${esc(d.dominio)}</div><p class="meta">Inspección del ${fecha} · nota global ${d.nota}/100</p></div>
+   <div class="sello ${cls}">${txt}<small>${sub}</small></div></div>
+  ${d.bloques.map(b=>`<div class="bloque"><h2>${esc(b.nombre)}<output>${b.nota}/100</output></h2>
+   ${b.comprobaciones.map(c=>`<div class="linea"><span class="est ${c.estado}">${ESTADO[c.estado]}</span><div><b>${esc(c.titulo)}</b><p>${esc(c.detalle)}</p></div></div>`).join("")}</div>`).join("")}
+  <div class="cierre"><div><h3>${graves?"Te lo dejamos en verde":"¿La quieres de 100?"}</h3><p>${graves?"Arreglamos los defectos con presupuesto cerrado y la dejamos vigilada cada mes por 29 €: copias, actualizaciones y aviso si algo falla.":"Te decimos cómo subir la nota y la vigilamos cada mes por 29 €: copias, actualizaciones y aviso si algo falla."}</p></div>
+   <a class="btn" target="_blank" rel="noopener" href="${WA+encodeURIComponent(msg)}"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Que me lo arreglen</a></div>
+ </article><p class="nota-legal">Revisión automática y pasiva de la portada pública. No es una auditoría legal ni de seguridad completa: algunos puntos hay que confirmarlos con acceso a la web.</p>`;
+ $("res").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+}
+}
+</script>
+</body>
+</html>

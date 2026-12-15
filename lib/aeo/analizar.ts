@@ -44,7 +44,7 @@ const UA = "AndresRendonAEOAudit/1.0 (+https://andresrendon.com/auditoria-aeo)";
 const ORDEN_SEVERIDAD: Record<Severidad, number> = { critico: 0, alto: 1, medio: 2, bajo: 3 };
 
 // --- Seguridad: solo webs públicas (nada de IPs privadas, localhost ni puertos raros) ---
-function ipPrivada(ip: string) {
+export function ipPrivada(ip: string) {
   if (ip.includes(":")) {
     const v = ip.toLowerCase();
     return v === "::1" || v.startsWith("fc") || v.startsWith("fd") || v.startsWith("fe80") || v === "::" || v.startsWith("::ffff:");

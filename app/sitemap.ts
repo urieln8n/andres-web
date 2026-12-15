@@ -5,7 +5,7 @@ import { modelosPrecioApi } from "@/lib/calculadoras-modelos";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const staticRoutes = ["/", "/servicios", "/nichos", "/sectores", "/barcelona", "/proyectos", "/sobre-mi", "/auditoria-aeo", "/auditoria-gratis", "/contacto", "/blog", "/calculadoras", "/calculadoras/coste-api", "/calculadoras/cuanto-cobrar", "/calculadoras/rentabilidad-agencia", "/calculadoras/que-plan-ia", "/calculadoras/precio-api"];
+  const staticRoutes = ["/", "/servicios", "/nichos", "/sectores", "/barcelona", "/proyectos", "/sobre-mi", "/auditoria-aeo", "/auditoria-gratis", "/contacto", "/blog", "/calculadoras", "/calculadoras/coste-api", "/calculadoras/cuanto-cobrar", "/calculadoras/rentabilidad-agencia", "/calculadoras/que-plan-ia", "/calculadoras/precio-api", "/escaner", "/clippers"];
   const modeloRoutes = modelosPrecioApi.map((m) => `/calculadoras/precio-api/${m}`);
   const caseRoutes = ["/casos/barberiaos"];
   const legalRoutes = ["/aviso-legal", "/politica-privacidad", "/politica-cookies", "/terminos-condiciones"];
