@@ -248,3 +248,36 @@ open(os.path.join(RAIZ, "lib/calculadoras-modelos.ts"), "w", encoding="utf-8").w
     "// Generado por scripts/calculadoras/generar_precio_api.py. No editar a mano.\n"
     "export const modelosPrecioApi = " + json.dumps([mo["id"] for mo in M], indent=2) + " as const;\n")
 print(f"{len(M)} páginas de modelo + índice")
+
+
+# --- Precios dentro de las calculadoras interactivas: se reescriben desde models.json ---
+import re
+
+
+def js_largo(mo):
+    L = mo.get("largo")
+    return json.dumps({"u": L["umbral"], "e": L["entrada"], "s": L["salida"], "c": L.get("cache")}) if L else "null"
+
+
+def js(v):
+    return "null" if v is None else json.dumps(v)
+
+
+def actualizar(ruta_rel, patron, nuevo):
+    p = os.path.join(RAIZ, ruta_rel)
+    s = open(p, encoding="utf-8").read()
+    s2, n = re.subn(patron, lambda _m: nuevo, s, count=1, flags=re.S)
+    if n != 1:
+        raise SystemExit(f"No encuentro la lista de modelos en {ruta_rel}")
+    s2 = re.sub(r"revisad(o|os) el \d+ de [a-z]+ de \d{4}", lambda m_: f"revisad{m_.group(1)} el {REVISADO}", s2)
+    open(p, "w", encoding="utf-8").write(s2)
+
+
+filas = ",\n".join(
+    f'[{json.dumps(mo["nombre"])},{json.dumps(mo["proveedor"])},{js(mo["entrada"])},{js(mo["salida"])},{js(mo.get("cache"))},{1 if mo["batch"] else 0},{js_largo(mo)},{js(mo.get("aviso"))}]'
+    for mo in M)
+actualizar("public/calculadoras/coste-api/index.html", r"const M=\[.*?\]\.map\(\(\[n,p,e,s,c,b,l,a\]\)",
+           "const M=[\n" + filas + "\n].map(([n,p,e,s,c,b,l,a])")
+mods = ",".join(f'[{json.dumps(mo["nombre"])},{js(mo["entrada"])},{js(mo["salida"])},{js_largo(mo)}]' for mo in orden)
+actualizar("public/calculadoras/cuanto-cobrar/index.html", r"const MOD=\[.*?\];", "const MOD=[" + mods + "];")
+print("Precios actualizados en coste-api y cuanto-cobrar")
