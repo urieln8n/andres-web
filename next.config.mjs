@@ -9,6 +9,7 @@ const nextConfig = {
       // Calculadoras de IA: páginas estáticas en public/calculadoras
       { source: "/clippers", destination: "/clippers/index.html" },
       { source: "/escaner", destination: "/escaner/index.html" },
+      { source: "/prenda", destination: "/prenda/index.html" },
       { source: "/calculadoras", destination: "/calculadoras/index.html" },
       { source: "/calculadoras/coste-api", destination: "/calculadoras/coste-api/index.html" },
       { source: "/calculadoras/cuanto-cobrar", destination: "/calculadoras/cuanto-cobrar/index.html" },

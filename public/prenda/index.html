@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prenda Studio: diseña tu camiseta o sudadera sin experiencia</title>
+<meta name="description" content="Diseña tu camiseta, sudadera o bolsa en el móvil: elige prenda y color, sube tu logo o foto, añade texto y descarga el diseño. Gratis y sin registrarte.">
+<link rel="canonical" href="https://andresrendon.com/prenda">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..125,400..900&family=Caveat+Brush&family=Bebas+Neue&family=Playfair+Display:ital,wght@1,700&family=Permanent+Marker&display=swap">
+<style>
+:root{--mat:#22463C;--mat2:#2C5649;--line:rgba(255,255,255,.09);--tiza:#F4D35E;--ink:#111;--paper:#FAFAF7;--mute:#6C6F68;--rule:#DCDDD6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.5 Anybody,system-ui,sans-serif;font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--tiza);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;max-width:1200px;margin:0 auto}
+.logo{font-weight:900;font-size:22px;font-variation-settings:"wdth" 120;letter-spacing:-.01em}
+.logo span{font-weight:400;font-variation-settings:"wdth" 80}
+.top a{font-size:14px;color:var(--mute)}
+.intro{max-width:1200px;margin:0 auto;padding:6px 18px 18px}
+.intro h1{margin:0;font-size:clamp(40px,8vw,84px);line-height:.92;font-weight:900;font-variation-settings:"wdth" 75}
+.intro p{color:var(--mute);margin:12px 0 0;max-width:52ch;font-size:17px}
+.taller{max-width:1200px;margin:0 auto;padding:0 18px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.taller{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+/* tapete de corte */
+.tapete{position:relative;border-radius:14px;overflow:hidden;background:var(--mat);
+ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+ background-size:60px 60px,60px 60px,12px 12px,12px 12px;touch-action:none}
+.tapete canvas{display:block;width:100%;height:auto;aspect-ratio:6/7;cursor:grab}
+.tapete canvas.arrastra{cursor:grabbing}
+.pista{position:absolute;left:12px;bottom:10px;color:rgba(255,255,255,.7);font-size:13px}
+/* panel */
+.panel{display:grid;gap:14px}
+.paso{background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:16px}
+.paso h2{margin:0 0 12px;font-size:20px;font-weight:800;font-variation-settings:"wdth" 90;display:flex;gap:10px;align-items:baseline}
+.paso h2 i{font-style:normal;font-size:13px;font-weight:700;color:#fff;background:var(--ink);border-radius:50%;width:24px;height:24px;display:inline-grid;place-items:center;flex:none}
+.prendas{display:flex;gap:8px;flex-wrap:wrap}
+.prendas button,.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;font-weight:600}
+.prendas button[aria-pressed=true]{background:var(--ink);color:#fff}
+.colores{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.colores button{width:38px;height:38px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--rule);cursor:pointer;padding:0}
+.colores button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink)}
+.subir{display:flex;gap:8px;flex-wrap:wrap}
+.subir label{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:var(--tiza);font-weight:700;cursor:pointer;border:1.5px solid var(--ink)}
+.subir input{position:absolute;opacity:0;width:1px;height:1px}
+.campo{display:grid;gap:6px;margin-top:10px}
+.campo span{font-size:14px;font-weight:600}
+.campo input[type=text],.campo select{min-height:44px;border:1.5px solid var(--rule);border-radius:10px;padding:0 12px;background:#fff;font-size:16px}
+.fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fila input[type=color]{width:44px;height:44px;border:1.5px solid var(--rule);border-radius:10px;padding:2px;background:#fff}
+input[type=range]{width:100%;accent-color:var(--ink);height:30px}
+.sel{font-size:14px;color:var(--mute)}
+.sel[hidden]{display:none}
+.acciones{display:grid;gap:10px}
+.btn{min-height:52px;border-radius:12px;border:0;font-weight:800;font-size:17px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.negro{background:var(--ink);color:#fff}
+.btn.verde{background:#1D8A4B;color:#fff}
+.nota{font-size:13px;color:var(--mute)}
+footer{border-top:1.5px solid var(--ink);max-width:1200px;margin:0 auto;padding:18px;font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">Prenda <span>Studio</span></div><a href="https://andresrendon.com">por Andrés AI Studio</a></div>
+<header class="intro">
+ <h1>Diseña tu prenda en 2 minutos.</h1>
+ <p>Elige camiseta, sudadera o bolsa, sube tu logo o una foto, escribe tu frase y descarga el diseño. Sin saber diseñar y sin registrarte.</p>
+</header>
+
+<main class="taller">
+ <div class="tapete" id="tapete">
+  <canvas id="lienzo" width="1200" height="1400" aria-label="Vista previa de la prenda"></canvas>
+  <div class="pista" id="pista">Arrastra el diseño para moverlo</div>
+ </div>
+
+ <div class="panel">
+  <section class="paso">
+   <h2><i>1</i>Prenda y color</h2>
+   <div class="prendas" id="prendas">
+    <button type="button" data-p="camiseta" aria-pressed="true">Camiseta</button>
+    <button type="button" data-p="sudadera" aria-pressed="false">Sudadera</button>
+    <button type="button" data-p="bolsa" aria-pressed="false">Bolsa</button>
+   </div>
+   <div class="colores" id="colores" aria-label="Color de la prenda"></div>
+  </section>
+
+  <section class="paso">
+   <h2><i>2</i>Tu diseño</h2>
+   <div class="subir">
+    <label>Subir logo o foto<input type="file" id="archivo" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+    <button type="button" class="chip" id="masTexto">Añadir texto</button>
+   </div>
+   <div class="campo" id="campoTexto" hidden>
+    <span>Texto</span>
+    <input type="text" id="texto" maxlength="40" placeholder="Escribe tu frase">
+    <div class="fila">
+     <select id="fuente" aria-label="Tipo de letra">
+      <option value="900 80px Anybody">Bloque</option>
+      <option value="400 90px 'Bebas Neue'">Póster</option>
+      <option value="italic 700 76px 'Playfair Display'">Elegante</option>
+      <option value="400 86px 'Caveat Brush'">Pincel</option>
+      <option value="400 76px 'Permanent Marker'">Rotulador</option>
+     </select>
+     <input type="color" id="colorTexto" value="#111111" aria-label="Color del texto">
+    </div>
+   </div>
+   <div class="campo">
+    <span>Tamaño de lo seleccionado</span>
+    <input type="range" id="tam" min="0.2" max="2.4" step="0.02" value="1">
+    <span class="sel" id="selInfo">Toca un elemento en la prenda para seleccionarlo.</span>
+   </div>
+   <div class="fila" style="margin-top:8px">
+    <button type="button" class="chip" id="girar">Girar 15°</button>
+    <button type="button" class="chip" id="borrar">Quitar</button>
+   </div>
+  </section>
+
+  <section class="paso acciones">
+   <h2><i>3</i>Guárdalo o pídelo</h2>
+   <button type="button" class="btn negro" id="descargar">Descargar diseño (PNG)</button>
+   <a class="btn verde" id="pedir" target="_blank" rel="noopener" href="https://wa.me/34645466308">Quiero que me lo impriman</a>
+   <p class="nota">Al pedirlo, mándanos por WhatsApp el PNG descargado y te decimos precio y plazo. Sube solo imágenes que sean tuyas o que tengas permiso para usar.</p>
+  </section>
+ </div>
+</main>
+<footer><span>Prenda Studio · Andrés AI Studio · L'Hospitalet de Llobregat</span><span>Tu imagen no sale de tu móvil: todo se hace en el navegador.</span></footer>
+
+<script>
+{
+const cv=document.getElementById("lienzo"),cx=cv.getContext("2d");
+const W=1200,H=1400,S=2; // dibujamos en coordenadas 600x700 escaladas x2
+const $=id=>document.getElementById(id);
+const PRENDAS={
+ camiseta:{
+  cuerpo:"M210 64 Q300 122 390 64 L505 110 Q540 162 566 230 L478 264 L462 238 L462 656 Q300 672 138 656 L138 238 L122 264 L34 230 Q60 162 95 110 Z",
+  extras:[["cuello","M210 64 Q300 122 390 64 Q300 104 210 64 Z"]],
+  zona:[214,160,172,270]},
+ sudadera:{
+  fondo:"M196 78 Q206 6 300 4 Q394 6 404 78 Q300 150 196 78 Z",
+  cuerpo:"M196 78 Q300 150 404 78 L474 102 Q540 156 558 380 L566 606 L502 612 L480 336 L478 652 Q300 668 122 652 L120 336 L98 612 L34 606 L42 380 Q60 156 126 102 Z",
+  extras:[["bolsillo","M205 470 L395 470 L425 572 L175 572 Z"],["puño","M34 590 L98 596 L98 614 L34 610 Z"],["puño","M502 596 L566 590 L566 610 L502 614 Z"],["banda","M122 636 Q300 652 478 636 L478 652 Q300 668 122 652 Z"]],
+  cordones:true,
+  zona:[220,170,160,250]},
+ bolsa:{
+  asas:true,
+  cuerpo:"M150 200 L450 200 L462 650 L138 650 Z",
+  extras:[],
+  zona:[185,270,230,300]}
+};
+const COLORES={camiseta:["#FFFFFF","#111111","#1F3A5F","#8B1E2D","#3E5B3A","#D9C7A7","#E8A0A8"],sudadera:["#F2F2F0","#1A1A1A","#5A6470","#22324A","#5B2333","#4D5B3C","#C7B299"],bolsa:["#EFE6D2","#111111","#2B3A55","#7A2E2E"]};
+let prenda="camiseta",color="#FFFFFF",capas=[],sel=null,arr=null;
+
+function oscuro(h){const n=parseInt(h.slice(1),16);const r=n>>16,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000<128}
+function sombra(h,k){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=x=>Math.max(0,Math.min(255,Math.round(x*k)));return `rgb(${f(r)},${f(g)},${f(b)})`}
+
+function ajustaTextos(){for(const c of capas)if(c.tipo==="texto"&&["#111111","#ffffff"].includes(c.color.toLowerCase()))c.color=oscuro(color)?"#FFFFFF":"#111111";if(sel&&sel.tipo==="texto")$("colorTexto").value=sel.color}
+function pintaColores(){
+ const c=$("colores");c.innerHTML="";
+ for(const col of COLORES[prenda]){const b=document.createElement("button");b.type="button";b.style.background=col;b.setAttribute("aria-label","Color "+col);b.setAttribute("aria-pressed",String(col===color));b.onclick=()=>{color=col;ajustaTextos();pintaColores();dibuja()};c.appendChild(b)}
+}
+
+function dibujaPrenda(){
+ const p=PRENDAS[prenda];
+ cx.save();cx.scale(S,S);
+ // sombra en el tapete
+ cx.save();cx.translate(10,14);cx.fillStyle="rgba(0,0,0,.28)";cx.filter="blur(10px)";cx.fill(new Path2D(p.cuerpo));cx.restore();
+ if(p.asas){cx.lineWidth=16;cx.strokeStyle=sombra(color,.86);cx.lineCap="round";
+  for(const x of [210,330]){cx.beginPath();cx.moveTo(x,206);cx.bezierCurveTo(x,70,x+60,70,x+60,206);cx.stroke()}}
+ if(p.fondo){cx.fillStyle=sombra(color,.72);cx.fill(new Path2D(p.fondo))}
+ const cuerpo=new Path2D(p.cuerpo);
+ cx.fillStyle=color;cx.fill(cuerpo);
+ // volumen: luz y pliegues
+ cx.save();cx.clip(cuerpo);
+ let g=cx.createLinearGradient(0,0,600,0);g.addColorStop(0,"rgba(0,0,0,.16)");g.addColorStop(.18,"rgba(0,0,0,0)");g.addColorStop(.5,"rgba(255,255,255,.07)");g.addColorStop(.82,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.18)");
+ cx.fillStyle=g;cx.fillRect(0,0,600,700);
+ g=cx.createLinearGradient(0,560,0,700);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.12)");cx.fillStyle=g;cx.fillRect(0,0,600,700);
+ cx.strokeStyle=oscuro(color)?"rgba(255,255,255,.05)":"rgba(0,0,0,.06)";cx.lineWidth=3;
+ for(const [a,b,c2,d] of [[160,300,175,520],[440,300,425,540],[300,600,310,650]]){cx.beginPath();cx.moveTo(a,b);cx.quadraticCurveTo(a+10,(b+d)/2,c2,d);cx.stroke()}
+ cx.restore();
+ for(const [,d] of p.extras){const pa=new Path2D(d);cx.fillStyle=sombra(color,.9);cx.fill(pa);cx.strokeStyle="rgba(0,0,0,.12)";cx.lineWidth=1.5;cx.stroke(pa)}
+ if(p.cordones){cx.strokeStyle=sombra(color,.7);cx.lineWidth=4;cx.lineCap="round";for(const x of [272,328]){cx.beginPath();cx.moveTo(x,108);cx.lineTo(x+(x<300?-6:6),205);cx.stroke()}}
+ // costuras
+ cx.setLineDash([5,5]);cx.strokeStyle=oscuro(color)?"rgba(255,255,255,.18)":"rgba(0,0,0,.14)";cx.lineWidth=1.3;cx.stroke(cuerpo);cx.setLineDash([]);
+ cx.restore();
+}
+
+function caja(c){ // caja del elemento en coordenadas de lienzo
+ const w=c.w*c.s,h=c.h*c.s;return {x:c.x-w/2,y:c.y-h/2,w,h};
+}
+function medirTexto(c){cx.font=c.fuente;const m=cx.measureText(c.texto||" ");c.w=Math.max(40,m.width);c.h=parseInt(c.fuente.match(/(\d+)px/)[1])*1.15}
+
+function dibuja(){
+ cx.clearRect(0,0,W,H);
+ dibujaPrenda();
+ const z=PRENDAS[prenda].zona;
+ cx.save();
+ cx.beginPath();cx.rect(z[0]*S,z[1]*S,z[2]*S,z[3]*S);cx.clip();
+ for(const c of capas){
+  cx.save();cx.translate(c.x,c.y);cx.rotate(c.r*Math.PI/180);cx.scale(c.s,c.s);
+  cx.globalCompositeOperation=oscuro(color)?"source-over":"multiply";
+  if(c.tipo==="img")cx.drawImage(c.img,-c.w/2,-c.h/2,c.w,c.h);
+  else{cx.font=c.fuente;cx.fillStyle=c.color;cx.textAlign="center";cx.textBaseline="middle";cx.fillText(c.texto,0,0)}
+  cx.restore();
+ }
+ cx.restore();
+ if(!exportando){
+  cx.save();cx.setLineDash([10,8]);cx.strokeStyle=oscuro(color)?"rgba(255,255,255,.35)":"rgba(0,0,0,.25)";cx.lineWidth=2;cx.strokeRect(z[0]*S,z[1]*S,z[2]*S,z[3]*S);cx.restore();
+  if(sel){const c=sel;cx.save();cx.translate(c.x,c.y);cx.rotate(c.r*Math.PI/180);cx.strokeStyle="#F4D35E";cx.lineWidth=4;cx.setLineDash([]);cx.strokeRect(-c.w*c.s/2-8,-c.h*c.s/2-8,c.w*c.s+16,c.h*c.s+16);cx.restore()}
+ }
+}
+let exportando=false;
+
+function centroZona(){const z=PRENDAS[prenda].zona;return {x:(z[0]+z[2]/2)*S,y:(z[1]+z[3]*0.38)*S,w:z[2]*S}}
+function seleccionar(c){sel=c;$("tam").value=c?c.s:1;$("selInfo").textContent=c?(c.tipo==="img"?"Imagen seleccionada.":"Texto seleccionado."):"Toca un elemento en la prenda para seleccionarlo.";
+ $("campoTexto").hidden=!(c&&c.tipo==="texto");if(c&&c.tipo==="texto"){$("texto").value=c.texto;$("fuente").value=c.fuente;$("colorTexto").value=c.color}dibuja()}
+
+$("archivo").addEventListener("change",e=>{
+ const f=e.target.files[0];if(!f)return;
+ if(f.size>12*1024*1024){alert("La imagen pesa demasiado (máximo 12 MB).");return}
+ const url=URL.createObjectURL(f),img=new Image();
+ img.onload=()=>{const zc=centroZona();const ancho=zc.w*0.7,esc=ancho/img.width;const c={tipo:"img",img,w:img.width*esc,h:img.height*esc,x:zc.x,y:zc.y+40,s:1,r:0};capas.push(c);seleccionar(c)};
+ img.src=url;e.target.value="";
+});
+$("masTexto").addEventListener("click",()=>{const zc=centroZona();const c={tipo:"texto",texto:"Tu frase",fuente:$("fuente").value,color:oscuro(color)?"#FFFFFF":"#111111",x:zc.x,y:zc.y+(capas.some(k=>k.tipo==="img")?210:0),s:1,r:0};medirTexto(c);capas.push(c);seleccionar(c);$("texto").focus();$("texto").select()});
+$("texto").addEventListener("input",e=>{if(sel&&sel.tipo==="texto"){sel.texto=e.target.value;medirTexto(sel);dibuja()}});
+$("fuente").addEventListener("change",async e=>{if(sel&&sel.tipo==="texto"){sel.fuente=e.target.value;try{await document.fonts.load(sel.fuente)}catch{}medirTexto(sel);dibuja()}});
+$("colorTexto").addEventListener("input",e=>{if(sel&&sel.tipo==="texto"){sel.color=e.target.value;dibuja()}});
+$("tam").addEventListener("input",e=>{if(sel){sel.s=+e.target.value;dibuja()}});
+$("girar").addEventListener("click",()=>{if(sel){sel.r=(sel.r+15)%360;dibuja()}});
+$("borrar").addEventListener("click",()=>{if(sel){capas=capas.filter(c=>c!==sel);seleccionar(null)}});
+document.getElementById("prendas").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ const antes=centroZona();prenda=b.dataset.p;color=COLORES[prenda][0];
+ for(const x of document.querySelectorAll("#prendas button"))x.setAttribute("aria-pressed",String(x===b));
+ const ahora=centroZona();for(const c of capas){c.x+=ahora.x-antes.x;c.y+=ahora.y-antes.y}
+ ajustaTextos();pintaColores();dibuja()});
+
+// arrastrar
+function punto(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+cv.addEventListener("pointerdown",e=>{const p=punto(e);let hit=null;
+ for(const c of [...capas].reverse()){const b=caja(c);if(p.x>=b.x-20&&p.x<=b.x+b.w+20&&p.y>=b.y-20&&p.y<=b.y+b.h+20){hit=c;break}}
+ seleccionar(hit);if(hit){arr={dx:p.x-hit.x,dy:p.y-hit.y};cv.setPointerCapture(e.pointerId);cv.classList.add("arrastra")}});
+cv.addEventListener("pointermove",e=>{if(!arr||!sel)return;const p=punto(e);sel.x=p.x-arr.dx;sel.y=p.y-arr.dy;dibuja()});
+const soltar=()=>{arr=null;cv.classList.remove("arrastra")};
+cv.addEventListener("pointerup",soltar);cv.addEventListener("pointercancel",soltar);
+
+$("descargar").addEventListener("click",()=>{
+ exportando=true;dibuja();
+ const a=document.createElement("a");a.download=`diseno-${prenda}.png`;
+ cv.toBlob(b=>{a.href=URL.createObjectURL(b);a.click();exportando=false;dibuja()},"image/png");
+});
+function actualizaPedido(){const nombres={camiseta:"una camiseta",sudadera:"una sudadera",bolsa:"una bolsa"};
+ $("pedir").href="https://wa.me/34645466308?text="+encodeURIComponent(`Hola, he diseñado ${nombres[prenda]} (color ${color}) en Prenda Studio y quiero que me la imprimáis. Ahora os mando el diseño.`)}
+$("pedir").addEventListener("click",actualizaPedido);
+
+pintaColores();
+document.fonts.ready.then(()=>{for(const c of capas)if(c.tipo==="texto")medirTexto(c);dibuja()});
+document.fonts.addEventListener?.("loadingdone",()=>{for(const c of capas)if(c.tipo==="texto")medirTexto(c);dibuja()});dibuja();
+}
+</script>
+</body>
+</html>
