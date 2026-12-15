@@ -124,7 +124,7 @@ export function EquipoIA({ agentes }: { agentes: A[] }) {
             </button>
             {agentes
               .filter((a) => a.id !== t.agente)
-              .slice(0, 8)
+              .slice(0, 12)
               .map((a) => (
                 <button key={a.id} type="button" onClick={() => pasarA(a.id, t)} className="min-h-[40px] rounded-full border border-white/10 px-3 text-xs text-slate-300 hover:border-cyan-300/50">
                   Pasar a {a.nombre.toLowerCase()}

@@ -10,7 +10,7 @@ export default function EquipoIAPage() {
       <div>
         <h1 className="text-2xl font-bold text-white">Equipo IA</h1>
         <p className="mt-1 text-sm text-slate-500">
-          8 agentes para tu agencia. Elige uno, dile qué necesitas y pasa su respuesta al siguiente: oferta → copy → ventas.
+          11 agentes para tu agencia. Elige uno, dile qué necesitas y pasa su respuesta al siguiente: oferta → copy → ventas.
         </p>
       </div>
       <EquipoIA agentes={agentes} />

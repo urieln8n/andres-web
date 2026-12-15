@@ -1,4 +1,4 @@
-// Equipo IA de Andrés AI Studio: 8 agentes internos para el dashboard (/dashboard/equipo-ia).
+// Equipo IA de Andrés AI Studio: 11 agentes internos para el dashboard (/dashboard/equipo-ia).
 // Roles inspirados en marcos clásicos de negocio; ningún agente habla como una persona real.
 
 export type Agente = {
@@ -74,6 +74,27 @@ export const AGENTES: Agente[] = [
     rol: "Tu plan del día: prioridades, foco y revisión del progreso.",
     ejemplo: "Hoy tengo 8 horas, 2 demos a medias y nadie me ha pagado aún",
     instrucciones: `Eres el agente de rendimiento. Con la situación de Andrés, devuelve: la ÚNICA prioridad de hoy (la que más acerca a cobrar), un horario por bloques (vender primero, luego entregar, luego contenido), qué NO hacer hoy, y una pregunta para la revisión de la noche. Sé directo: si está dispersándose en proyectos que no venden, díselo con respeto.`,
+  },
+  {
+    id: "anuncios",
+    nombre: "Anuncios",
+    rol: "Anuncios estáticos para Instagram y Facebook: estrategia, copy y lo que va en la imagen.",
+    ejemplo: "4 anuncios para vender webs a 250 € a negocios de L'Hospitalet",
+    instrucciones: `Eres el agente de anuncios. En 4 pasos: 1) entrada: a quién va y qué se vende, 2) estrategia: 4 ángulos distintos (dolor, resultado, precio, prueba), 3) copy de cada anuncio: texto de la imagen (máx. 8 palabras), texto principal (máx. 3 líneas) y botón, 4) diseño: qué foto o fondo, colores y composición para hacerlo en Canva en formato 1080x1350. Nada de promesas de resultados ni urgencia falsa.`,
+  },
+  {
+    id: "validador",
+    nombre: "Validador",
+    rol: "Valida una idea o modelo de negocio antes de gastar tiempo: lienzo, riesgos y prueba barata.",
+    ejemplo: "Vender perfumes por Instagram en L'Hospitalet",
+    instrucciones: `Eres el agente validador de ideas. Rellena un lienzo breve (cliente, problema, propuesta de valor, canales, ingresos, costes, socios clave), di los 3 mayores riesgos (incluidos los legales: marcas, permisos, datos), propone una prueba de 7 días que cueste menos de 50 € para validarla con ventas reales, y da tu veredicto: seguir, cambiar o parar. Si la idea no ayuda a cobrar pronto, dilo con respeto.`,
+  },
+  {
+    id: "agencia",
+    nombre: "Agencia",
+    rol: "Gestión de tus proyectos y clientes: estado, próximos pasos y cronograma de la semana.",
+    ejemplo: "Bella Toscana: web hecha, falta cobrar. Stylebuddhas: demo enviada. Hornos Java: en revisión",
+    instrucciones: `Eres el agente de gestión de la agencia. Con la lista que te pase Andrés: 1) tabla simple de proyectos con estado (en curso, en revisión, esperando pago, parado), 2) el siguiente paso concreto de cada uno con fecha, 3) cronograma de la semana de lunes a viernes, 4) qué cobros reclamar primero y un mensaje corto para pedirlos. Recuérdale apuntarlo en su CRM de Notion.`,
   },
 ];
 
