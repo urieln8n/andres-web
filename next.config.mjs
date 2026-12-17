@@ -10,6 +10,8 @@ const nextConfig = {
       { source: "/clippers", destination: "/clippers/index.html" },
       { source: "/escaner", destination: "/escaner/index.html" },
       { source: "/prenda", destination: "/prenda/index.html" },
+      // Huecos: buscador de huecos en Google (solo Andrés en vivo)
+      { source: "/huecos", destination: "/huecos/index.html" },
       { source: "/calculadoras", destination: "/calculadoras/index.html" },
       { source: "/calculadoras/coste-api", destination: "/calculadoras/coste-api/index.html" },
       { source: "/calculadoras/cuanto-cobrar", destination: "/calculadoras/cuanto-cobrar/index.html" },
@@ -23,6 +25,10 @@ const nextConfig = {
     return [
       {
         // Diapositivas de los directos: se cargan desde Miro, que necesita CORS.
+        source: "/huecos/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
         source: "/miro/:path*",
         headers: [
           { key: "Access-Control-Allow-Origin", value: "*" },

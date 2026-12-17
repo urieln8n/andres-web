@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Huecos · buscador de huecos en Google</title>
+<meta name="claude:search" content="Herramienta que busca huecos en Google para crear herramientas web gratuitas. Escribes temas, elige plantillas y países de España y Latinoamérica, y puntúa de 0 a 100 cada búsqueda según la competencia del top 10. Interfaz oscura con acento dorado y un anillo con la mejor puntuación. Parecida a un buscador de palabras clave o de nichos SEO.">
+<meta name="theme-color" content="#131210">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#131210;--ink:#F5F1E8;--soft:rgba(245,241,232,.78);--mut:rgba(245,241,232,.58);--card:#1D1C19;--card2:#2B2A26;--line:rgba(245,241,232,.10);--acc:#FFC233;--onacc:#131210;--ok:#7BD88F;--mid:#FFC233;--bad:#FF7A6B}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100dvh;padding:max(16px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.brand{font-weight:800;letter-spacing:-.03em;font-size:20px}.brand b{color:var(--acc)}
+.tag{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.hero{position:relative;overflow:hidden;border-radius:28px;isolation:isolate;padding:22px 20px 20px;min-height:320px}
+.hero .ph{position:absolute;inset:0;z-index:-2;background:var(--sky)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,9,8,.25),rgba(10,9,8,.55) 50%,rgba(10,9,8,.92))}
+.hero.m{--sky:radial-gradient(120% 80% at 80% 0%,#E9A54A 0%,#7A4A22 38%,#2A1C12 75%)}
+.hero.t{--sky:radial-gradient(120% 80% at 20% 0%,#E0743A 0%,#6E2F2A 40%,#24130F 78%)}
+.hero.n{--sky:radial-gradient(90% 60% at 75% 10%,#3B3A6B 0%,#1E1B2E 45%,#121014 80%)}
+.eyebrow{font-size:13px;color:var(--soft)}
+h1{font-size:clamp(28px,7vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:6px 0 18px;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.big{display:flex;gap:16px;align-items:center}
+.ring{width:118px;height:118px;flex:none;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .n{position:absolute;inset:0;display:grid;place-items:center;font-size:38px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.vd{font-size:17px;line-height:1.3;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.vd small{display:block;color:var(--soft);font-size:13px;margin-top:4px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pill{font-size:12.5px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%)}
+.glass{margin-top:12px;border-radius:18px;padding:12px 14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);font-size:14px;line-height:1.4}
+.glass .k{color:var(--acc);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:3px}
+@media (prefers-reduced-transparency:reduce){.pill,.glass{background:#1D1C19;backdrop-filter:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;margin-top:14px}
+.card h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+.hint{color:var(--mut);font-size:13px;line-height:1.4}
+label{display:block;font-size:13px;color:var(--soft);margin:14px 0 6px}
+textarea,input[type=text]{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:16px;resize:vertical}
+textarea{min-height:92px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}
+.btn{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:999px;background:var(--acc);color:var(--onacc);font-weight:800;font-size:17px;cursor:pointer}
+.btn:disabled{opacity:.6}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 2px 6px}
+.row h2{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.ghost{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px}
+.res{list-style:none;padding:0}
+.it{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:10px}
+.it summary{list-style:none;display:flex;gap:12px;align-items:center;cursor:pointer}
+.it summary::-webkit-details-marker{display:none}
+.sc{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px;font-variant-numeric:tabular-nums;border:3px solid}
+.q{font-weight:700;font-size:15.5px;line-height:1.25}
+.meta{color:var(--mut);font-size:12.5px;margin-top:3px}
+.mini{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.mini span{font-size:11.5px;padding:3px 8px;border-radius:999px;background:var(--card2);color:var(--soft)}
+.serp{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.serp div{display:flex;gap:8px;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.serp div:last-child{border:0}
+.serp .p{color:var(--mut);width:18px;flex:none;font-variant-numeric:tabular-nums}
+.serp .d{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.serp .t{font-size:11px;padding:2px 7px;border-radius:999px;flex:none}
+.t-h{background:rgba(255,122,107,.16);color:#FFB3A9}.t-a{background:rgba(123,216,143,.14);color:#A9EBB6}.t-f{background:rgba(123,216,143,.22);color:#C5F2CF}.t-o{background:var(--card2);color:var(--soft)}
+.g{color:var(--acc);font-size:11px}
+.note{font-size:12.5px;color:var(--mut);margin-top:14px;line-height:1.45}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:28px}
+.prog{height:4px;border-radius:9px;background:var(--card2);margin-top:12px;overflow:hidden;display:none}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (hover:hover) and (pointer:fine){.chip:hover,.ghost:hover{border-color:rgba(245,241,232,.3)}.btn:hover{filter:brightness(1.05)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">Huec<b>o</b>s</div><span class="tag" id="mode">Modo demo</span></div>
+
+  <section class="hero" id="hero"><div class="ph"></div>
+    <div class="eyebrow" id="hello">Buenas</div>
+    <h1>¿Dónde hay sitio en Google para tu próxima herramienta?</h1>
+    <div class="big">
+      <div class="ring"><svg width="118" height="118"><circle cx="59" cy="59" r="50" stroke="rgba(255,255,255,.16)" stroke-width="9" fill="none"/><circle id="arc" cx="59" cy="59" r="50" stroke="var(--acc)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg><div class="n" id="bestN">–</div></div>
+      <div class="vd" id="bestV">Tu mejor hueco aparecerá aquí.<small>Puntuación de 0 a 100: cuanto más alta, más fácil entrar.</small></div>
+    </div>
+    <div class="pills" id="bestPills"></div>
+    <div class="glass" id="bestGlass" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>Busca huecos</h2>
+    <p class="hint">Escribe temas, uno por línea. Huecos crea las búsquedas, mira el top 10 de Google y puntúa cada una.</p>
+    <label for="temas">Temas</label>
+    <textarea id="temas">un bebé el primer año
+alquilar o comprar vivienda
+una boda
+coche eléctrico o gasolina</textarea>
+    <label>Plantillas</label>
+    <div class="chips" id="plantillas">
+      <button class="chip" aria-pressed="true" data-v="calculadora de {t}">calculadora de…</button>
+      <button class="chip" aria-pressed="true" data-v="cuánto cuesta {t}">cuánto cuesta…</button>
+      <button class="chip" aria-pressed="false" data-v="simulador {t}">simulador…</button>
+      <button class="chip" aria-pressed="false" data-v="{t}">solo el tema</button>
+    </div>
+    <label>Países</label>
+    <div class="chips" id="paises">
+      <button class="chip" aria-pressed="true" data-v="es">España</button>
+      <button class="chip" aria-pressed="false" data-v="mx">México</button>
+      <button class="chip" aria-pressed="false" data-v="ar">Argentina</button>
+      <button class="chip" aria-pressed="false" data-v="co">Colombia</button>
+      <button class="chip" aria-pressed="false" data-v="cl">Chile</button>
+      <button class="chip" aria-pressed="false" data-v="pe">Perú</button>
+    </div>
+    <label class="hint" style="display:flex;gap:8px;align-items:center;margin-top:14px"><input type="checkbox" id="auto" style="width:20px;height:20px;accent-color:#FFC233"> Ampliar con el autocompletado de Google (gasta 1 búsqueda más por tema y país)</label>
+    <button class="btn" id="go">Buscar huecos</button>
+    <div class="prog" id="prog"><i></i></div>
+    <p class="note" id="cost"></p>
+  </section>
+
+  <div class="row"><h2 id="rt">Resultados de ejemplo</h2><button class="ghost" id="csv">Descargar CSV</button></div>
+  <ul class="res" id="res"></ul>
+
+  <p class="note"><b>Cómo se puntúa.</b> Se parte de 100. Resta cada herramienta en el top 5 (más si está en el top 3) y cada web gigante en el top 3. Suma si arriba hay foros o solo artículos, y si Google enseña «Más preguntas», señal de que la gente pregunta. <b>No mide el volumen de búsquedas:</b> compruébalo después en Google Keyword Planner antes de construir.</p>
+  <p class="foot">Huecos · Andrés AI Studio · <a href="/" style="color:var(--mut)">andresrendon.com</a></p>
+</div>
+
+<script>
+// ---------- datos de ejemplo (búsquedas reales del 17 dic 2026, top parcial) ----------
+const DEMO=[
+ {q:"cuánto cuesta un bebé el primer año",gl:"es",paa:true,org:[
+  ["hacecuentas.com/calculadora-costo-hijo-primer-ano","Calculadora del costo del primer año de un bebé en Argentina"],
+  ["mundobytes.com/aqui-tienes-5-gastos-clave-para-el-bebe-durante-el-primer-ano/","5 gastos clave para el bebé durante el primer año"],
+  ["momcozy.com/es/pages/first-year-baby-cost-calculator","Calculadora de costos del primer año para bebés"],
+  ["www.bbva.com/es/salud-financiera/cuanto-cuesta-mes-hijo/","¿Cuánto cuesta al mes tener un hijo?"],
+  ["www.bankinter.com/blog/finanzas-personales/cuanto-cuesta-tener-hijo","¿Cuánto cuesta tener un hijo? Gasto medio del primer año"],
+  ["www.consumer.es/bebe/cuanto-dinero-cuesta-de-verdad-tener-un-hijo.html","Cuánto dinero cuesta, de verdad, tener un hijo"],
+  ["www.vidacaixa.es/articulos/finanzas-y-ahorro/gastos-primer-ano-vida-bebe","Gastos del primer año de vida de mi bebé"]]},
+ {q:"calculadora alquilar o comprar vivienda",gl:"es",paa:true,org:[
+  ["www.omnicalculator.com/es/finanzas/calculadora-de-comprar-o-alquilar","Calculadora de comprar o alquilar"],
+  ["www.bankinter.com/blog/finanzas-personales/que-es-mejor-comprar-o-alquilar","¿Comprar o alquilar? Descubre la fórmula definitiva"],
+  ["myhome.freddiemac.com/resources/calculators/rent-vs-buy_ES","Calculadora de alquiler vs. compra"],
+  ["www.crehana.com/business/descargables/calculadora-alquiler-compra/","Calculadora alquiler compra en Excel"],
+  ["hacecuentas.com/es/calculadora-comprar-vs-alquilar-vivienda-espana-10-anos","Comprar vs alquilar vivienda España: análisis a 10 años"],
+  ["miniwebtool.com/es/calculadora-de-alquilar-vs-comprar/","Calculadora de Alquilar vs Comprar"]]},
+ {q:"calculadora coste boda",gl:"es",paa:false,org:[
+  ["www.bodas.net/articulos/el-presupuesto-de-la-boda--c2536","Calculadora de presupuesto de Bodas.net"],
+  ["www.bodas.net/articulos/como-calcular-el-presupuesto-de-la-boda--c1343","Cómo calcular el presupuesto de la boda"],
+  ["www.esdiario.com/economia/240724/140306/coste-medio-boda-espana.html","El coste medio de una boda en España"],
+  ["calculoseguro.mx/calculadora-costo-boda","Calculadora de Costo de Boda"],
+  ["hacecuentas.com/calculadora-costo-boda-argentina","Calculadora de Costo de Boda en Argentina"]]},
+ {q:"calculadora coche eléctrico vs gasolina",gl:"es",paa:true,org:[
+  ["www.endesa.com/es/movilidad-electrica/ahorro-combustible-vs-electrico","Calculadora de ahorro de coche eléctrico frente a gasolina"],
+  ["www.race.es/compensa-comprar-coche-electrico","¿Compensa comprar un coche eléctrico? Calculadora"],
+  ["hacecuentas.com/es/calculadora-comprar-coche-electrico-vs-gasolina-espana-2026","Coche eléctrico vs gasolina España: coste total a 5 años"],
+  ["www.race.es/ahorro-coche-electrico-gasolina","Ahorro coche eléctrico vs gasolina"],
+  ["testcoches.es/calculadoras/ahorro-ev/","¿Cuánto ahorras con un coche eléctrico? Calculadora online"]]},
+ {q:"carta reclamación retraso vuelo",gl:"es",paa:true,org:[
+  ["portal-cec.consumo.gob.es/sites/default/files/plantillas/Vuelo_Retrasado_Solicitud_Compensacion.doc","Plantilla para reclamar: vuelo retrasado"],
+  ["airadvisor.com/es/carta-de-reclamacion-modelo","Modelo de carta de reclamación por retraso de vuelo"],
+  ["www.wonder.legal/es/modele/solicitud-reembolso-billete-avion","Solicitud de reembolso de un billete de avión: rellenar el modelo"],
+  ["www.rocketlawyer.com/es/es/familia-y-particulares/defensa-consumidor/documento/reclamacion-retraso-vuelo","Créalo gratis: reclamación por retraso de un vuelo"],
+  ["www.captain.legal/es/tramites-cotidianos/reclamacion-a-la-aerolinea-por-retraso-word-y-pdf/","Reclamación a la aerolínea por retraso"]]}
+];
+
+// ---------- clasificación y puntuación ----------
+const GIANTS=["bbva.","bankinter.","santander.","caixabank.","vidacaixa.","openbank.","omnicalculator.","hacecuentas.","miniwebtool.","calculadora.net","calculatorsoup.","bodas.net","idealista.","fotocasa.","endesa.","iberdrola.","race.es","wikipedia.","gob.","gov.","seg-social.","agenciatributaria.","ocu.org","rastreator.","helpmycash.","kelisto.","elmundo.","elpais.","xataka.","rocketlawyer.","wonder.legal","airadvisor.","clarin.","infobae.","eltiempo.","mercadolibre.","amazon."];
+const FORUM=/reddit\.|forocoches|quora\.|foro|forum|bebesymas.+foro|enfemenino.+foro|taringa/i;
+const TOOL=/calculadora|simulador|calculator|calcula[rt]?\b|generador|generator|conversor|cotizador|plantilla|modelo de carta|rellenar|cr[eé]alo/i;
+const ART=/\/blog\/|\/articulos?\/|\/noticias?\/|\/news\/|\/guias?\/|\/consejos\/|\/economia\/|\/salud-financiera\/|\/finanzas-y-ahorro\//i;
+const host=u=>{try{return new URL(u.startsWith('http')?u:'https://'+u).hostname.replace(/^www\./,'')}catch(e){return u}};
+function kind(url,title){
+  const s=url+' '+title;
+  if(FORUM.test(s))return 'f';
+  if(TOOL.test(s)&&!(ART.test(url)&&!/calculadora/i.test(title)))return 'h';
+  if(ART.test(url))return 'a';
+  return 'o';
+}
+const isGiant=u=>{const h=host(u)+'/';return GIANTS.some(g=>h.includes(g))};
+function score(r){
+  const org=r.org.slice(0,10).map((o,i)=>({u:o[0],t:o[1],p:i+1,k:kind(o[0],o[1]),g:isGiant(o[0])}));
+  let s=100,tools5=0,giants3=0,arts5=0,forums5=0;
+  org.forEach(o=>{
+    if(o.p<=5&&o.k==='h'){tools5++;s-=o.p<=3?18:12}
+    if(o.p<=3&&o.g){giants3++;s-=10}
+    if(o.p<=5&&o.k==='a')arts5++;
+    if(o.p<=5&&o.k==='f'){forums5++;s+=6}
+  });
+  if(tools5===0)s+=8;
+  if(r.paa)s+=5;
+  // si la herramienta que hay es de otro país, cuenta menos
+  org.filter(o=>o.p<=5&&o.k==='h').forEach(o=>{if(r.gl==='es'&&/argentina|mexico|méxico|chile|peru|perú|colombia|\.mx|\.ar|\.cl|\.co\/|freddiemac/i.test(o.u+o.t))s+=8});
+  s=Math.max(0,Math.min(100,Math.round(s)));
+  return {...r,org,s,tools5,giants3,arts5,forums5};
+}
+const verdict=s=>s>=65?['Hueco claro','var(--ok)','Arriba hay pocos competidores con herramienta. Entra con una buena.']:s>=40?['Posible','var(--mid)','Hay competencia. Solo entra si tu herramienta es claramente mejor o más local.']:['Ocupada','var(--bad)','Las primeras posiciones ya tienen herramientas o webs gigantes.'];
+const PAIS={es:'España',mx:'México',ar:'Argentina',co:'Colombia',cl:'Chile',pe:'Perú'};
+const KIND={h:['herramienta','t-h'],a:['artículo','t-a'],f:['foro','t-f'],o:['otro','t-o']};
+
+// ---------- pintar ----------
+let last=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(list,real){
+  last=list.slice().sort((a,b)=>b.s-a.s);
+  $('rt').textContent=real?'Resultados':'Resultados de ejemplo';
+  $('res').innerHTML=last.map(r=>{
+    const [v,c]=verdict(r.s);
+    return `<li><details class="it"><summary><div class="sc" style="border-color:${c};color:${c}">${r.s}</div><div><div class="q">${esc(r.q)}</div><div class="meta">${PAIS[r.gl]||r.gl} · ${v}</div><div class="mini"><span>${r.tools5} herramientas top 5</span><span>${r.giants3} gigantes top 3</span><span>${r.arts5} artículos top 5</span>${r.paa?'<span>La gente pregunta</span>':''}</div></div></summary>
+    <div class="serp">${r.org.map(o=>`<div><span class="p">${o.p}</span><span class="d">${esc(host(o.u))}${o.g?' <span class="g">gigante</span>':''}<br><span style="color:var(--mut)">${esc(o.t)}</span></span><span class="t ${KIND[o.k][1]}">${KIND[o.k][0]}</span></div>`).join('')}</div></details></li>`}).join('');
+  const b=last[0];
+  if(!b)return;
+  const [v,c,why]=verdict(b.s);
+  $('bestN').textContent=b.s;
+  $('arc').style.strokeDashoffset=314.16*(1-b.s/100);
+  $('bestV').innerHTML=`${v}: «${esc(b.q)}»<small>${PAIS[b.gl]||b.gl} · ${why}</small>`;
+  $('bestPills').innerHTML=(()=>{const n=last.filter(x=>x.s>=65).length,o=last.filter(x=>x.s<40).length;return `<span class="pill">${last.length} búsquedas</span><span class="pill">${n} ${n===1?'hueco claro':'huecos claros'}</span><span class="pill">${o} ${o===1?'ocupada':'ocupadas'}</span>`})();
+  const top=b.org.slice(0,3).map(o=>host(o.u)).join(', ');
+  $('bestGlass').hidden=false;
+  $('bestGlass').innerHTML=`<span class="k">Lo que harías</span>Hoy arriba están ${esc(top)}. Haz una herramienta para ${PAIS[b.gl]||b.gl} que responda «${esc(b.q)}» en un paso.`;
+}
+
+// ---------- controles ----------
+document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')}));
+const on=id=>[...document.querySelectorAll('#'+id+' .chip[aria-pressed=true]')].map(b=>b.dataset.v);
+function queries(){
+  const temas=$('temas').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,40);
+  const out=[];
+  temas.forEach(t=>on('plantillas').forEach(p=>out.push(p.replace('{t}',t))));
+  return [...new Set(out)];
+}
+function updCost(){
+  if(!live)return;
+  const n=queries().length*on('paises').length+($('auto').checked?$('temas').value.split('\n').filter(s=>s.trim()).length*on('paises').length:0);
+  $('cost').textContent=`Gastará unas ${n} búsquedas de tu cuenta de Serper (2.500 gratis al registrarte).`;
+}
+['temas','auto'].forEach(id=>$(id).addEventListener('input',updCost));
+document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',updCost));
+
+let live=false,sesion=false,conf=false;
+async function checkLive(){
+  try{const r=await fetch('/api/huecos/estado',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();live=!!j.clave;sesion=!!j.sesion;conf=!!j.configurada}catch(e){live=false}
+  $('mode').textContent=live?'Conectado a Google':'Modo demo';
+  if(!live){const n=$('cost');n.innerHTML=!sesion?'Estás en modo demo. Para buscar en Google, <a href="/dashboard/login" style="color:var(--acc)">entra en tu panel</a> y vuelve a andresrendon.com/huecos.':!conf?'Falta la clave de Serper: añade SERPER_KEY en Vercel y vuelve a desplegar.':''}
+}
+$('go').addEventListener('click',async()=>{
+  if(!live){render(DEMO.map(score),false);$('res').scrollIntoView({behavior:'smooth'});return}
+  const qs=queries(),gls=on('paises');
+  if(!qs.length||!gls.length)return;
+  const btn=$('go');btn.disabled=true;btn.textContent='Buscando…';
+  const prog=$('prog');prog.style.display='block';
+  let jobs=[];
+  if($('auto').checked){
+    const temas=$('temas').value.split('\n').map(s=>s.trim()).filter(Boolean);
+    for(const gl of gls)for(const t of temas){
+      try{const r=await fetch('/api/huecos/sugerencias',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q:'calculadora '+t,gl})});const j=await r.json();(j.sugerencias||[]).slice(0,5).forEach(s=>jobs.push({q:s,gl}))}catch(e){}
+    }
+  }
+  gls.forEach(gl=>qs.forEach(q=>jobs.push({q,gl})));
+  const seen=new Set();jobs=jobs.filter(j=>{const k=j.gl+'|'+j.q.toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,200);
+  const out=[];
+  for(let i=0;i<jobs.length;i+=5){
+    const chunk=jobs.slice(i,i+5);
+    try{
+      const r=await fetch('/api/huecos/analizar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({busquedas:chunk})});
+      const j=await r.json();(j.resultados||[]).forEach(x=>out.push(score(x)));
+    }catch(e){}
+    prog.firstElementChild.style.width=Math.min(100,(i+5)/jobs.length*100)+'%';
+    render(out,true);
+  }
+  btn.disabled=false;btn.textContent='Buscar huecos';setTimeout(()=>prog.style.display='none',600);
+});
+$('csv').addEventListener('click',()=>{
+  const rows=[['busqueda','pais','puntuacion','veredicto','herramientas_top5','gigantes_top3','articulos_top5','la_gente_pregunta','top3']];
+  last.forEach(r=>rows.push([r.q,PAIS[r.gl]||r.gl,r.s,verdict(r.s)[0],r.tools5,r.giants3,r.arts5,r.paa?'sí':'no',r.org.slice(0,3).map(o=>host(o.u)).join(' | ')]));
+  const csv='\ufeff'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='huecos.csv';a.click();
+});
+
+// saludo y cielo según la hora
+const h=new Date().getHours();
+$('hero').classList.add(h>=6&&h<14?'m':h>=14&&h<20?'t':'n');
+$('hello').textContent=h>=6&&h<14?'Buenos días':h>=14&&h<21?'Buenas tardes':'Buenas noches';
+render(DEMO.map(score),false);updCost();checkLive();
+</script>
+</body>
+</html>
