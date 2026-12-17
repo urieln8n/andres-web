@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="color-scheme" content="dark">
 <title>Huecos · buscador de huecos en Google</title>
 <meta name="claude:search" content="Herramienta que busca huecos en Google para crear herramientas web gratuitas. Escribes temas, elige plantillas y países de España y Latinoamérica, y puntúa de 0 a 100 cada búsqueda según la competencia del top 10. Interfaz oscura con acento dorado y un anillo con la mejor puntuación. Parecida a un buscador de palabras clave o de nichos SEO.">
 <meta name="theme-color" content="#131210">
@@ -12,7 +13,9 @@
 <style>
 :root{--bg:#131210;--ink:#F5F1E8;--soft:rgba(245,241,232,.78);--mut:rgba(245,241,232,.58);--card:#1D1C19;--card2:#2B2A26;--line:rgba(245,241,232,.10);--acc:#FFC233;--onacc:#131210;--ok:#7BD88F;--mid:#FFC233;--bad:#FF7A6B}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg)}
+html{background:var(--bg);-webkit-text-size-adjust:100%;color-scheme:dark;scrollbar-color:var(--card2) var(--bg)}
+::selection{background:rgba(255,194,51,.35);color:var(--ink)}
+textarea,input{caret-color:var(--acc)}
 body{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100dvh;padding:max(16px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
 .wrap{max-width:760px;margin:0 auto}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -47,6 +50,10 @@ textarea,input[type=text]{width:100%;background:var(--card2);border:1px solid va
 textarea{min-height:92px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-size:14px}
+button,summary{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.chip,.btn,.ghost{transition:transform 120ms ease-out,background 120ms,filter 120ms}
+.chip:active,.btn:active,.ghost:active{transform:scale(.97)}
+.it summary:active{opacity:.85}
 .chip[aria-pressed=true]{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}
 .btn{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:999px;background:var(--acc);color:var(--onacc);font-weight:800;font-size:17px;cursor:pointer}
 .btn:disabled{opacity:.6}
@@ -57,6 +64,9 @@ textarea{min-height:92px}
 .it{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:10px}
 .it summary{list-style:none;display:flex;gap:12px;align-items:center;cursor:pointer}
 .it summary::-webkit-details-marker{display:none}
+.it summary>div:nth-child(2){flex:1}
+.it summary:after{content:"";width:9px;height:9px;flex:none;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin:0 6px 4px 0;transition:transform 160ms ease-out}
+.it[open] summary:after{transform:rotate(225deg);margin:4px 6px 0 0}
 .sc{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px;font-variant-numeric:tabular-nums;border:3px solid}
 .q{font-weight:700;font-size:15.5px;line-height:1.25}
 .meta{color:var(--mut);font-size:12.5px;margin-top:3px}
@@ -74,7 +84,9 @@ textarea{min-height:92px}
 .foot{text-align:center;color:var(--mut);font-size:12px;margin-top:28px}
 .prog{height:4px;border-radius:9px;background:var(--card2);margin-top:12px;overflow:hidden;display:none}
 .prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.chip:active,.btn:active,.ghost:active{transform:none}}
+.msg{font-size:13.5px;margin-top:10px;color:var(--soft)}.msg.err{color:#FFB3A9}
+.foot a{color:var(--soft);text-underline-offset:3px}
 @media (hover:hover) and (pointer:fine){.chip:hover,.ghost:hover{border-color:rgba(245,241,232,.3)}.btn:hover{filter:brightness(1.05)}}
 </style>
 </head>
@@ -120,6 +132,7 @@ coche eléctrico o gasolina</textarea>
     <label class="hint" style="display:flex;gap:8px;align-items:center;margin-top:14px"><input type="checkbox" id="auto" style="width:20px;height:20px;accent-color:#FFC233"> Ampliar con el autocompletado de Google (gasta 1 búsqueda más por tema y país)</label>
     <button class="btn" id="go">Buscar huecos</button>
     <div class="prog" id="prog"><i></i></div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
     <p class="note" id="cost"></p>
   </section>
 
@@ -127,7 +140,7 @@ coche eléctrico o gasolina</textarea>
   <ul class="res" id="res"></ul>
 
   <p class="note"><b>Cómo se puntúa.</b> Se parte de 100. Resta cada herramienta en el top 5 (más si está en el top 3) y cada web gigante en el top 3. Suma si arriba hay foros o solo artículos, y si Google enseña «Más preguntas», señal de que la gente pregunta. <b>No mide el volumen de búsquedas:</b> compruébalo después en Google Keyword Planner antes de construir.</p>
-  <p class="foot">Huecos · Andrés AI Studio · <a href="/" style="color:var(--mut)">andresrendon.com</a></p>
+  <p class="foot">Hecho por Andrés Rendón · <a href="/">Visita mi web</a> · <a href="https://instagram.com/andresrendon.ai" rel="noopener">Sígueme en Instagram</a></p>
 </div>
 
 <script>
@@ -205,13 +218,14 @@ const KIND={h:['herramienta','t-h'],a:['artículo','t-a'],f:['foro','t-f'],o:['o
 // ---------- pintar ----------
 let last=[];
 const $=id=>document.getElementById(id);
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function render(list,real){
   last=list.slice().sort((a,b)=>b.s-a.s);
   $('rt').textContent=real?'Resultados':'Resultados de ejemplo';
   $('res').innerHTML=last.map(r=>{
     const [v,c]=verdict(r.s);
-    return `<li><details class="it"><summary><div class="sc" style="border-color:${c};color:${c}">${r.s}</div><div><div class="q">${esc(r.q)}</div><div class="meta">${PAIS[r.gl]||r.gl} · ${v}</div><div class="mini"><span>${r.tools5} herramientas top 5</span><span>${r.giants3} gigantes top 3</span><span>${r.arts5} artículos top 5</span>${r.paa?'<span>La gente pregunta</span>':''}</div></div></summary>
+    return `<li><details class="it"><summary><div class="sc" style="border-color:${c};color:${c}">${r.s}</div><div><div class="q">${esc(r.q)}</div><div class="meta">${PAIS[r.gl]||r.gl} · ${v}</div><div class="mini"><span>${pl(r.tools5,'herramienta','herramientas')} top 5</span><span>${pl(r.giants3,'gigante','gigantes')} top 3</span><span>${pl(r.arts5,'artículo','artículos')} top 5</span>${r.paa?'<span>La gente pregunta</span>':''}</div></div></summary>
     <div class="serp">${r.org.map(o=>`<div><span class="p">${o.p}</span><span class="d">${esc(host(o.u))}${o.g?' <span class="g">gigante</span>':''}<br><span style="color:var(--mut)">${esc(o.t)}</span></span><span class="t ${KIND[o.k][1]}">${KIND[o.k][0]}</span></div>`).join('')}</div></details></li>`}).join('');
   const b=last[0];
   if(!b)return;
@@ -246,12 +260,15 @@ let live=false,sesion=false,conf=false;
 async function checkLive(){
   try{const r=await fetch('/api/huecos/estado',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();live=!!j.clave;sesion=!!j.sesion;conf=!!j.configurada}catch(e){live=false}
   $('mode').textContent=live?'Conectado a Google':'Modo demo';
+  $('go').textContent=live?'Buscar huecos':'Ver resultados de ejemplo';
   if(!live){const n=$('cost');n.innerHTML=!sesion?'Estás en modo demo. Para buscar en Google, <a href="/dashboard/login" style="color:var(--acc)">entra en tu panel</a> y vuelve a andresrendon.com/huecos.':!conf?'Falta la clave de Serper: añade SERPER_KEY en Vercel y vuelve a desplegar.':''}
 }
 $('go').addEventListener('click',async()=>{
   if(!live){render(DEMO.map(score),false);$('res').scrollIntoView({behavior:'smooth'});return}
   const qs=queries(),gls=on('paises');
-  if(!qs.length||!gls.length)return;
+  const msg=$('msg');msg.className='msg';msg.textContent='';
+  if(!qs.length){msg.className='msg err';msg.textContent='Escribe al menos un tema y elige una plantilla.';return}
+  if(!gls.length){msg.className='msg err';msg.textContent='Elige al menos un país.';return}
   const btn=$('go');btn.disabled=true;btn.textContent='Buscando…';
   const prog=$('prog');prog.style.display='block';
   let jobs=[];
@@ -263,16 +280,20 @@ $('go').addEventListener('click',async()=>{
   }
   gls.forEach(gl=>qs.forEach(q=>jobs.push({q,gl})));
   const seen=new Set();jobs=jobs.filter(j=>{const k=j.gl+'|'+j.q.toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,200);
-  const out=[];
+  const out=[];let fallos=0;
   for(let i=0;i<jobs.length;i+=5){
     const chunk=jobs.slice(i,i+5);
     try{
       const r=await fetch('/api/huecos/analizar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({busquedas:chunk})});
-      const j=await r.json();(j.resultados||[]).forEach(x=>out.push(score(x)));
-    }catch(e){}
+      if(r.status===401){msg.className='msg err';msg.textContent='Tu sesión del panel ha caducado. Vuelve a entrar y repite la búsqueda.';break}
+      if(r.status===503){msg.className='msg err';msg.textContent='Falta la clave de Serper (SERPER_KEY) en Vercel.';break}
+      const j=await r.json();(j.resultados||[]).forEach(x=>{if(x.error)fallos++;else out.push(score(x))});
+    }catch(e){fallos+=chunk.length}
     prog.firstElementChild.style.width=Math.min(100,(i+5)/jobs.length*100)+'%';
     render(out,true);
   }
+  if(fallos&&!msg.textContent){msg.className='msg err';msg.textContent=`${fallos} búsquedas no se pudieron hacer (¿te quedan créditos en Serper?).`}
+  else if(!msg.textContent){msg.textContent=`Listo: ${out.length} búsquedas analizadas.`}
   btn.disabled=false;btn.textContent='Buscar huecos';setTimeout(()=>prog.style.display='none',600);
 });
 $('csv').addEventListener('click',()=>{
