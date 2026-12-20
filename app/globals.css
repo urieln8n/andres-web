@@ -424,3 +424,29 @@ body::after {
   border: 1px solid rgba(142, 166, 255, .3); color: #dce3ff;
 }
 @media (prefers-reduced-motion: reduce) { .btn-ia::after { animation: none; } }
+
+/* ── /ig · oferta para Instagram con la marca Andrés AI Studio ── */
+.aais {
+  --marino: #0E1A3A; --marino-alto: #16244D; --azul: #2E5BFF; --azul-texto: #8AA4FF;
+  --naranja: #FF7A1A; --crema: #F5F2EA; --crema-suave: #A9B3CC; --linea: #2A3966;
+  background: var(--marino); color: var(--crema); isolation: isolate; z-index: 1;
+}
+.aais-wrap { margin-inline: auto; max-width: 64rem; padding-inline: 1.5rem; }
+.aais-kicker { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--crema-suave); }
+.aais-kicker--claro { color: #4A5573; }
+.aais-h1 { font-family: var(--font-sora), sans-serif; font-weight: 700; font-size: clamp(2.3rem, 7vw, 4rem); line-height: 1.05; letter-spacing: -.02em; max-width: 18ch; }
+.aais-h2 { font-family: var(--font-sora), sans-serif; font-weight: 700; font-size: clamp(1.75rem, 4.5vw, 2.6rem); line-height: 1.1; letter-spacing: -.015em; }
+.aais-chip { border: 1px solid var(--linea); border-radius: 999px; padding: .45rem .9rem; font-size: 14px; color: var(--crema); background: var(--marino-alto); }
+.aais-cta { display: inline-flex; align-items: center; min-height: 52px; padding: 0 1.6rem; border-radius: 999px; background: var(--naranja); color: var(--marino); font-weight: 700; transition: transform .15s ease; }
+.aais-cta:hover { transform: translateY(-1px); }
+.aais-cta:focus-visible, .aais-enlace:focus-visible, .aais-input:focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
+.aais-cta:disabled { opacity: .7; }
+.aais-enlace { color: var(--azul-texto); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.aais-claro { background: var(--crema); color: var(--marino); }
+.aais-tarjeta { background: #fff; border-radius: 20px; border: 1px solid #DCD6C8; overflow: hidden; }
+.aais-bloque { background: var(--marino-alto); border: 1px solid var(--linea); border-radius: 20px; padding: 1.4rem; }
+.aais-bloque--azul { background: var(--azul); border-color: var(--azul); color: #fff; }
+.aais-form { background: #fff; border-radius: 20px; padding: 1.6rem; border: 1px solid #DCD6C8; }
+.aais-label { display: block; margin-top: 1rem; font-size: 14px; font-weight: 600; color: var(--marino); }
+.aais-input { margin-top: .4rem; width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid #C9C2B2; padding: 0 .9rem; font-size: 16px; color: var(--marino); background: #fff; }
+@media (prefers-reduced-motion: reduce) { .aais-cta { transition: none; } }

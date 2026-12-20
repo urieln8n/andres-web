@@ -13,7 +13,7 @@ export function MarketingShell({ children }: { children: ReactNode }) {
   if (pathname.startsWith("/dashboard")) return <>{children}</>;
 
   // Enlace de la bio de Instagram: sin menú ni pie, solo lo esencial y el asistente
-  if (pathname === "/instagram") {
+  if (pathname === "/instagram" || pathname === "/ig") {
     return (
       <>
         <main>{children}</main>
